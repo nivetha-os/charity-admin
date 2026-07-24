@@ -89,10 +89,7 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-4 space-y-2 overflow-y-auto max-h-[calc(100vh-180px)] no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            <div className="px-3 pb-2 text-xs font-black text-gray-400 tracking-wider uppercase">
-              Main Menu
-            </div>
+          <nav className="p-4 space-y-2 overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = location.pathname.startsWith(item.path);
@@ -130,29 +127,6 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
               );
             })}
           </nav>
-        </div>
-
-        {/* Sidebar Footer with Admin Profile & Logout */}
-        <div className="p-4 border-t border-gray-800/80 bg-gray-950/40">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#E63946] to-[#FDB515] flex items-center justify-center font-bold text-white text-sm shadow">
-                A
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xs font-semibold text-white">Super Admin</span>
-                <span className="text-[11px] text-gray-400">admin@anbu.org</span>
-              </div>
-            </div>
-
-            <button
-              onClick={handleLogout}
-              title="Logout"
-              className="p-2 text-gray-400 hover:text-[#E63946] hover:bg-gray-800/60 rounded-lg transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       </aside>
     </>
