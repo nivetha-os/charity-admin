@@ -1,0 +1,416 @@
+import React, { createContext, useContext, useState } from 'react';
+import {
+  initialCategories,
+  initialCampaigns,
+  initialProjects,
+  initialRequests,
+  initialUsers,
+  initialTransactions,
+  initialAdmins,
+  initialRoles
+} from '../data/initialData';
+
+const AppContext = createContext();
+
+export const AppProvider = ({ children }) => {
+  // Navigation & Auth
+  const [activeTab, setActiveTab] = useState('dashboard');
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [adminUser, setAdminUser] = useState({
+    name: 'Admin User',
+    email: 'admin@anbusuzhulagu.org',
+    role: 'Super Admin'
+  });
+
+  // Global Notification / Toast State
+  const [toastMessage, setToastMessage] = useState(null);
+
+  const showToast = (message, type = 'success') => {
+    setToastMessage({ message, type });
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 4000);
+  };
+
+  // Data Collections
+  const [categories, setCategories] = useState(initialCategories);
+  const [campaigns, setCampaigns] = useState(initialCampaigns);
+  const [projects, setProjects] = useState(initialProjects);
+  const [requests, setRequests] = useState(initialRequests);
+  const [users, setUsers] = useState(initialUsers);
+  const [transactions, setTransactions] = useState(initialTransactions);
+  const [admins, setAdmins] = useState(initialAdmins);
+  const [roles, setRoles] = useState(initialRoles);
+
+  // Selected Detail Modals
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedRequest, setSelectedRequest] = useState(null);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
+
+  // Auth Handlers
+  const login = (email, password) => {
+    if (email && password) {
+      setIsLoggedIn(true);
+      showToast("Welcome back to Anbu Suzh Ulagu Admin Portal!");
+      return true;
+    }
+    return false;
+  };
+
+  const logout = () => {
+    setIsLoggedIn(false);
+    showToast("Successfully logged out.", "info");
+  };
+
+  // Admin Management Actions
+  const addAdmin = (adminData) => {
+    const newAdmin = {
+      ...adminData,
+      id: `ADM-${Math.floor(100 + Math.random() * 900)}`,
+      status: 'Active',
+      assignedDate: new Date().toISOString().split('T')[0],
+      lastLogin: 'Just now'
+    };
+    setAdmins([newAdmin, ...admins]);
+    showToast(`Admin account "${newAdmin.name}" created successfully!`);
+  };
+
+  const editAdmin = (updatedAdmin) => {
+    setAdmins(admins.map(a => a.id === updatedAdmin.id ? updatedAdmin : a));
+    showToast(`Admin account "${updatedAdmin.name}" updated.`);
+  };
+
+  const toggleAdminStatus = (adminId) => {
+    setAdmins(admins.map(a => {
+      if (a.id === adminId) {
+        const nextStatus = a.status === 'Active' ? 'Inactive' : 'Active';
+        showToast(`Admin ${a.name} status changed to ${nextStatus}.`, 'info');
+        return { ...a, status: nextStatus };
+      }
+      return a;
+    }));
+  };
+
+  const deleteAdmin = (adminId) => {
+    const target = admins.find(a => a.id === adminId);
+    setAdmins(admins.filter(a => a.id !== adminId));
+    showToast(`Admin account "${target?.name || adminId}" removed.`, 'warning');
+  };
+
+  // Role & Permissions Actions
+  const addRole = (roleData) => {
+    const newRole = {
+      ...roleData,
+      id: `ROLE-${Math.floor(100 + Math.random() * 900)}`,
+      status: roleData.status || 'Active',
+      userCount: 0,
+      badgeColor: 'bg-indigo-100 text-indigo-700 border-indigo-200'
+    };
+    setRoles([...roles, newRole]);
+    showToast(`Role "${newRole.name}" created.`);
+  };
+
+  const editRole = (updatedRole) => {
+    setRoles(roles.map(r => r.id === updatedRole.id ? updatedRole : r));
+    showToast(`Role "${updatedRole.name}" updated successfully.`);
+  };
+
+  const toggleRoleStatus = (roleId) => {
+    setRoles(roles.map(r => {
+      if (r.id === roleId) {
+        const nextStatus = r.status === 'Active' ? 'Inactive' : 'Active';
+        showToast(`Role "${r.name}" set to ${nextStatus}.`, 'info');
+        return { ...r, status: nextStatus };
+      }
+      return r;
+    }));
+  };
+
+  const editRolePermissions = (roleId, updatedPermissions) => {
+    setRoles(roles.map(r => r.id === roleId ? { ...r, permissions: updatedPermissions } : r));
+    showToast(`Role permissions updated successfully.`);
+  };
+
+  const deleteRole = (roleId) => {
+    setRoles(roles.filter(r => r.id !== roleId));
+    showToast(`Role deleted.`, 'warning');
+  };
+
+  // Category Actions
+  const addCategory = (categoryData) => {
+    const newCategory = {
+      ...categoryData,
+      id: `CAT-${Math.floor(100 + Math.random() * 900)}`,
+      itemCount: 0
+    };
+    setCategories([newCategory, ...categories]);
+    showToast(`Category "${newCategory.name}" created successfully!`);
+  };
+
+  const editCategory = (updatedCat) => {
+    setCategories(categories.map(c => c.id === updatedCat.id ? updatedCat : c));
+    showToast(`Category "${updatedCat.name}" updated successfully.`);
+  };
+
+  const deleteCategory = (id) => {
+    const cat = categories.find(c => c.id === id);
+    setCategories(categories.filter(c => c.id !== id));
+    showToast(`Category "${cat?.name || id}" deleted.`, "warning");
+  };
+
+  // Campaign Actions
+  const addCampaign = (campaignData) => {
+    const newCampaign = {
+      ...campaignData,
+      id: `CMP-${Math.floor(100 + Math.random() * 900)}`,
+      isPublished: true
+    };
+    setCampaigns([newCampaign, ...campaigns]);
+    showToast(`Campaign "${newCampaign.name}" created successfully!`);
+  };
+
+  const editCampaign = (updatedCampaign) => {
+    setCampaigns(campaigns.map(c => c.id === updatedCampaign.id ? updatedCampaign : c));
+    showToast(`Campaign "${updatedCampaign.name}" updated.`);
+  };
+
+  const deleteCampaign = (id) => {
+    setCampaigns(campaigns.filter(c => c.id !== id));
+    showToast("Campaign deleted.", "warning");
+  };
+
+  const togglePublishCampaign = (id) => {
+    setCampaigns(campaigns.map(c => {
+      if (c.id === id) {
+        const nextStatus = !c.isPublished;
+        showToast(`Campaign ${nextStatus ? 'published' : 'unpublished'}.`, "info");
+        return { ...c, isPublished: nextStatus };
+      }
+      return c;
+    }));
+  };
+
+  // Project Actions
+  const addProject = (projectData) => {
+    const goal = Number(projectData.goalAmount) || 0;
+    const raised = Number(projectData.raisedAmount) || 0;
+    const remaining = Math.max(0, goal - raised);
+    const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+
+    const newProject = {
+      ...projectData,
+      id: projectData.id || `PRJ-${Math.floor(500 + Math.random() * 400)}`,
+      goalAmount: goal,
+      raisedAmount: raised,
+      remainingAmount: remaining,
+      progressPercentage: pct,
+      status: projectData.status || "Active",
+      updates: projectData.updates || [],
+      gallery: projectData.gallery || [projectData.coverImage],
+      beneficiaryInfo: projectData.beneficiaryInfo || {
+        fatherName: "Applicant",
+        contact: "+91 90000 00000",
+        address: projectData.location || "Tamil Nadu, India",
+        doctorName: "N/A"
+      }
+    };
+    setProjects([newProject, ...projects]);
+    showToast(`Project "${newProject.name}" created.`);
+  };
+
+  const editProject = (updatedProj) => {
+    const goal = Number(updatedProj.goalAmount) || 0;
+    const raised = Number(updatedProj.raisedAmount) || 0;
+    const remaining = Math.max(0, goal - raised);
+    const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+
+    const finalProj = {
+      ...updatedProj,
+      goalAmount: goal,
+      raisedAmount: raised,
+      remainingAmount: remaining,
+      progressPercentage: pct
+    };
+
+    setProjects(projects.map(p => p.id === finalProj.id ? finalProj : p));
+    showToast(`Project "${finalProj.name}" updated.`);
+  };
+
+  const deleteProject = (id) => {
+    setProjects(projects.filter(p => p.id !== id));
+    showToast("Project deleted.", "warning");
+  };
+
+  // Request Management & Automated Project Creation Workflow
+  const approveRequest = (requestId) => {
+    const req = requests.find(r => r.id === requestId);
+    if (!req) return;
+
+    setRequests(requests.map(r => r.id === requestId ? { ...r, status: "Approved" } : r));
+
+    const newProject = {
+      id: `PRJ-${Math.floor(500 + Math.random() * 400)}`,
+      coverImage: req.category === "Health Care"
+        ? "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&auto=format&fit=crop&q=80"
+        : req.category === "Education"
+        ? "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop&q=80"
+        : "https://images.unsplash.com/photo-1532629345422-7515f3d16bb0?w=800&auto=format&fit=crop&q=80",
+      name: req.requestTitle,
+      beneficiaryName: req.applicantName,
+      category: req.category,
+      location: req.address,
+      description: req.description,
+      goalAmount: req.requiredAmount,
+      raisedAmount: 0,
+      remainingAmount: req.requiredAmount,
+      progressPercentage: 0,
+      startDate: new Date().toISOString().split('T')[0],
+      endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+      status: "Active",
+      beneficiaryInfo: {
+        fatherName: "Applicant",
+        contact: req.mobileNumber,
+        address: req.address,
+        doctorName: req.category === "Health Care" ? "Medical Consultant" : "N/A"
+      },
+      updates: [
+        {
+          date: new Date().toISOString().split('T')[0],
+          title: "Request Approved & Project Launched",
+          note: `Request #${req.id} approved by admin. Project created automatically.`
+        }
+      ],
+      attachedDocuments: (req.supportingDocuments || []).map(doc => ({
+        name: typeof doc === 'string' ? doc : (doc.name || 'Supporting_Document.pdf'),
+        size: '1.2 MB',
+        date: req.submittedDate,
+        status: 'Verified'
+      })),
+      gallery: []
+    };
+
+    setProjects(prev => [newProject, ...prev]);
+    showToast(`Request #${req.id} approved! New project automatically generated in Project Module.`, "success");
+  };
+
+  const rejectRequest = (requestId) => {
+    setRequests(requests.map(r => r.id === requestId ? { ...r, status: "Rejected" } : r));
+    showToast(`Request #${requestId} rejected.`, "warning");
+  };
+
+  // User Actions
+  const toggleUserStatus = (userId) => {
+    setUsers(users.map(u => {
+      if (u.id === userId) {
+        const next = u.status === "Active" ? "Suspended" : "Active";
+        showToast(`User status updated to ${next}.`, "info");
+        return { ...u, status: next };
+      }
+      return u;
+    }));
+  };
+
+  const editUser = (updatedUser) => {
+    setUsers(users.map(u => u.id === updatedUser.id ? updatedUser : u));
+    showToast(`User ${updatedUser.fullName} updated.`);
+  };
+
+  // Stats Calculations
+  const successfulTxns = transactions.filter(t => t.paymentStatus === "Success");
+
+  const donatedUsersCount = users.filter(u =>
+    (u.totalDonationsCount && u.totalDonationsCount > 0) ||
+    (u.totalAmountDonated && u.totalAmountDonated > 0) ||
+    (u.donationHistory && u.donationHistory.length > 0)
+  ).length;
+
+  const nonDonatedUsersCount = users.filter(u =>
+    (!u.totalDonationsCount || u.totalDonationsCount === 0) &&
+    (!u.totalAmountDonated || u.totalAmountDonated === 0) &&
+    (!u.donationHistory || u.donationHistory.length === 0)
+  ).length;
+
+  const totalDonorsCount = new Set([
+    ...users.filter(u => (u.totalDonationsCount && u.totalDonationsCount > 0) || (u.totalAmountDonated && u.totalAmountDonated > 0)).map(u => u.fullName || u.id),
+    ...successfulTxns.map(t => t.userName)
+  ]).size;
+
+  const activeUsersCount = users.filter(u => u.status === "Active").length;
+
+  const stats = {
+    totalUsers: users.length,
+    totalCollection: successfulTxns.reduce((acc, t) => acc + t.amount, 0),
+    totalDonors: totalDonorsCount,
+    donatedUsers: donatedUsersCount,
+    activeUsers: activeUsersCount,
+    activeCampaigns: campaigns.filter(c => c.status === "Active").length,
+    completedCampaigns: campaigns.filter(c => c.status === "Completed").length,
+    activeProjects: projects.filter(p => p.status === "Active").length,
+    completedProjects: projects.filter(p => p.status === "Completed").length,
+    activeRequests: requests.filter(r => r.status === "Pending" || r.status === "Active").length,
+    pendingRequests: requests.filter(r => r.status === "Pending" || r.status === "Active").length,
+    approvedRequests: requests.filter(r => r.status === "Approved").length,
+    nonDonatedUsers: nonDonatedUsersCount,
+    totalDonationsCount: successfulTxns.length,
+    totalAdmins: admins.length,
+    totalRoles: roles.length
+  };
+
+  return (
+    <AppContext.Provider value={{
+      activeTab,
+      setActiveTab,
+      isLoggedIn,
+      login,
+      logout,
+      adminUser,
+      toastMessage,
+      showToast,
+      stats,
+      categories,
+      addCategory,
+      editCategory,
+      deleteCategory,
+      campaigns,
+      addCampaign,
+      editCampaign,
+      deleteCampaign,
+      togglePublishCampaign,
+      projects,
+      addProject,
+      editProject,
+      deleteProject,
+      selectedProject,
+      setSelectedProject,
+      requests,
+      approveRequest,
+      rejectRequest,
+      selectedRequest,
+      setSelectedRequest,
+      users,
+      toggleUserStatus,
+      editUser,
+      selectedUser,
+      setSelectedUser,
+      transactions,
+      selectedReceipt,
+      setSelectedReceipt,
+      admins,
+      addAdmin,
+      editAdmin,
+      toggleAdminStatus,
+      deleteAdmin,
+      roles,
+      addRole,
+      editRole,
+      toggleRoleStatus,
+      editRolePermissions,
+      deleteRole
+    }}>
+      {children}
+    </AppContext.Provider>
+  );
+};
+
+export const useApp = () => useContext(AppContext);
