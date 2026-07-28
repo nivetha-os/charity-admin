@@ -53,8 +53,7 @@ export const ImageUploader = ({ value, onChange, label = "Upload Image" }) => {
           onClick={() => setUseUrlMode(!useUrlMode)}
           className="text-[11px] text-[#0F4C81] hover:underline font-semibold flex items-center gap-1"
         >
-          <LinkIcon className="w-3 h-3" />
-          <span>{useUrlMode ? "Switch to File Upload" : "Enter Image URL"}</span>
+          
         </button>
       </div>
 

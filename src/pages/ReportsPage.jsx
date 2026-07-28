@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { formatDateDMY } from '../utils/dateFormatter';
 import {
   BarChart3,
   Calendar,
@@ -52,7 +53,7 @@ export const ReportsPage = () => {
           col3: t.projectName,
           col4: `₹${t.amount.toLocaleString('en-IN')}`,
           col5: t.paymentMethod,
-          col6: t.transactionDate,
+          col6: formatDateDMY(t.transactionDate),
           col7: t.paymentStatus
         }));
       case 'projects':
@@ -71,7 +72,7 @@ export const ReportsPage = () => {
           col2: c.name,
           col3: c.category,
           col4: c.location,
-          col5: `${c.startDate} to ${c.endDate}`,
+          col5: `${formatDateDMY(c.startDate)} to ${formatDateDMY(c.endDate)}`,
           col6: c.isPublished ? 'Published' : 'Hidden',
           col7: c.status
         }));
@@ -91,7 +92,7 @@ export const ReportsPage = () => {
           col2: r.applicantName,
           col3: r.category,
           col4: `₹${r.requiredAmount.toLocaleString('en-IN')}`,
-          col5: r.submittedDate,
+          col5: formatDateDMY(r.submittedDate),
           col6: r.mobileNumber,
           col7: r.status
         }));
@@ -153,9 +154,6 @@ export const ReportsPage = () => {
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">
             Reports & Export Center
           </h2>
-          <p className="text-sm font-semibold text-slate-500">
-            Generate custom filtered audit logs and downloadable reports for board meetings and tax returns.
-          </p>
         </div>
 
         {/* Export Buttons */}
@@ -255,8 +253,8 @@ export const ReportsPage = () => {
       
       <div className="brand-card overflow-hidden">
        
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full min-w-[850px] text-left border-collapse">
             <thead>
               <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
                 {reportHeaders.map((h, i) => (

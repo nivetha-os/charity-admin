@@ -18,42 +18,47 @@ const SVG_ICONS = {
 
 export const initialCategories = [
   {
-    id: "CAT-001",
+    id: "ASU - 0001",
     name: "Health Care",
     description: "Financial & medical aid for critical surgeries, treatments, and hospital equipment.",
     image: SVG_ICONS.health,
+    displayCategory: 1,
     status: "Active",
     itemCount: 14
   },
   {
-    id: "CAT-002",
+    id: "ASU - 0002",
     name: "Education",
     description: "School fee sponsorships, books, uniforms, and higher education assistance for underprivileged students.",
     image: SVG_ICONS.education,
+    displayCategory: 2,
     status: "Active",
     itemCount: 22
   },
   {
-    id: "CAT-003",
+    id: "ASU - 0003",
     name: "Flood Relief",
     description: "Emergency shelter, dry rations, and rehabilitation support during natural disasters.",
     image: SVG_ICONS.flood,
+    displayCategory: 3,
     status: "Active",
     itemCount: 8
   },
   {
-    id: "CAT-004",
+    id: "ASU - 0004",
     name: "Food Distribution",
     description: "Daily meal drives, community kitchens, and nutrition kits for daily wage workers and homeless.",
     image: SVG_ICONS.food,
+    displayCategory: 4,
     status: "Active",
     itemCount: 31
   },
   {
-    id: "CAT-005",
+    id: "ASU - 0005",
     name: "Elder Care",
     description: "Medicines, monthly pension support, and shelter provisions for senior citizens without support.",
     image: SVG_ICONS.elder,
+    displayCategory: 5,
     status: "Active",
     itemCount: 11
   }
@@ -66,13 +71,19 @@ export const initialCampaigns = [
     name: "Warm Meals for Every Soul 2026",
     category: "Food Distribution",
     eventName: "Mega Annadhanam Drive",
+    organizer: "Anbu Suzh Ulagu Trust",
+    contactPerson: "Ramesh Kumar (Project Coordinator)",
+    contactNumber: "+91 98401 23456",
     location: "Koyambedu, Chennai",
     mapLink: "https://maps.google.com/?q=Koyambedu+Chennai",
     startDate: "2026-08-01",
     endDate: "2026-08-15",
-    description: "A 15-day continuous food distribution drive serving over 10,000 hot nutritious meals to daily wage workers, homeless, and street children across Chennai metro stations.",
+    startDateTime: "2026-08-01T09:00",
+    endDateTime: "2026-08-15T18:00",
+    description: "A 15-day continuous food distribution drive serving over 10,000 hot nutritious meals to daily wage workers, homeless, and street children across Chennai metro stations.\n\nOur team of volunteers works round-the-clock preparing freshly cooked meals, packaging them hygienically, and dispatching mobile distribution vans to underserved areas.\n\nEach meal kit contains Sambar Rice, Curd Rice, Poriyal, Water Bottle, and Chikki snacks. Together, we ensure no one sleeps hungry in our city.",
     status: "Active",
-    isPublished: true
+    isPublished: true,
+    gallery: [SVG_ICONS.food, SVG_ICONS.health]
   },
   {
     id: "CMP-102",
@@ -80,13 +91,19 @@ export const initialCampaigns = [
     name: "Kalvi Deepam School Kit Drive",
     category: "Education",
     eventName: "Back to School Kit Distribution",
+    organizer: "Vidya Kalvi Foundation",
+    contactPerson: "Dr. Senthil Nathan",
+    contactNumber: "+91 97100 88776",
     location: "Madurai North",
     mapLink: "https://maps.google.com/?q=Madurai+North",
     startDate: "2026-08-10",
     endDate: "2026-09-05",
-    description: "Providing 2,000 rural government school children with school bags, notebooks, stationery, shoes, and water bottles for the academic year.",
+    startDateTime: "2026-08-10T10:00",
+    endDateTime: "2026-09-05T17:00",
+    description: "Providing 2,000 rural government school children with school bags, notebooks, stationery, shoes, and water bottles for the academic year.\n\nEmpowering underprivileged children to continue their primary education without financial barrier.",
     status: "Upcoming",
-    isPublished: true
+    isPublished: true,
+    gallery: [SVG_ICONS.education]
   },
   {
     id: "CMP-103",
@@ -94,13 +111,19 @@ export const initialCampaigns = [
     name: "Free Cardiac Health Camp",
     category: "Health Care",
     eventName: "Heart Health Awareness & Screening",
+    organizer: "Apollo Community Health",
+    contactPerson: "Dr. Ramanathan M.",
+    contactNumber: "+91 93821 54321",
     location: "Coimbatore South",
     mapLink: "https://maps.google.com/?q=Coimbatore+South",
     startDate: "2026-07-01",
     endDate: "2026-07-20",
+    startDateTime: "2026-07-01T08:30",
+    endDateTime: "2026-07-20T16:30",
     description: "Specialist cardiologists conducted free ECG, Echo, blood pressure and sugar tests for over 1,200 rural elders with free medication distribution.",
     status: "Completed",
-    isPublished: true
+    isPublished: true,
+    gallery: [SVG_ICONS.health]
   },
   {
     id: "CMP-104",
@@ -108,13 +131,39 @@ export const initialCampaigns = [
     name: "Cuddalore Flood Recovery Taskforce",
     category: "Flood Relief",
     eventName: "Monsoon Preparedness & Relief",
+    organizer: "Tamil Nadu Disaster Relief Wing",
+    contactPerson: "K. Murugan",
+    contactNumber: "+91 94432 11099",
     location: "Cuddalore Coastal Belt",
     mapLink: "https://maps.google.com/?q=Cuddalore",
     startDate: "2026-06-01",
     endDate: "2026-06-30",
+    startDateTime: "2026-06-01T07:00",
+    endDateTime: "2026-06-30T19:00",
     description: "Rehabilitation and emergency kit assembly for flood prone coastal communities.",
     status: "Completed",
-    isPublished: false
+    isPublished: false,
+    gallery: [SVG_ICONS.flood]
+  },
+  {
+    id: "CMP-105",
+    banner: SVG_ICONS.elder,
+    name: "Golden Years Wellness & Medical Drive",
+    category: "Elder Care",
+    eventName: "Senior Citizens Health & Vision Camp",
+    organizer: "Anbu Senior Care",
+    contactPerson: "Sister Mary V.",
+    contactNumber: "+91 91234 56789",
+    location: "Tirunelveli Central",
+    mapLink: "https://maps.google.com/?q=Tirunelveli",
+    startDate: "2026-08-15",
+    endDate: "2026-08-30",
+    startDateTime: "2026-08-15T09:00",
+    endDateTime: "2026-08-30T17:00",
+    description: "Free eye checkups, cataract surgeries, hearing aids, and nutrition support for 500+ senior citizens.",
+    status: "Active",
+    isPublished: true,
+    gallery: [SVG_ICONS.elder]
   }
 ];
 
@@ -252,6 +301,35 @@ export const initialProjects = [
       { name: "Senior_Care_Home_Reg_Certificate.pdf", size: "2.1 MB", date: "2026-07-05", status: "Verified" }
     ],
     gallery: [SVG_ICONS.elder]
+  },
+  {
+    id: "PRJ-505",
+    coverImage: SVG_ICONS.health,
+    name: "Clean Drinking Water & RO Unit Installation",
+    beneficiaryName: "Primary School Students & Villagers",
+    category: "Health Care",
+    donationType: "One-Time",
+    donationTypeLabel: "⚡ 1-Time Clean Water Drive",
+    location: "Kanchipuram Rural District",
+    description: "Installing commercial grade RO water purifiers in 3 government schools to prevent waterborne diseases.",
+    goalAmount: 95000,
+    raisedAmount: 76000,
+    remainingAmount: 19000,
+    progressPercentage: 80,
+    startDate: "2026-07-12",
+    endDate: "2026-08-25",
+    status: "Active",
+    beneficiaryInfo: {
+      fatherName: "Headmaster, Govt Primary School",
+      contact: "+91 98456 78901",
+      address: "Walajabad, Kanchipuram",
+      doctorName: "N/A"
+    },
+    updates: [],
+    attachedDocuments: [
+      { name: "Water_Quality_Lab_Analysis.pdf", size: "1.6 MB", date: "2026-07-12", status: "Verified" }
+    ],
+    gallery: [SVG_ICONS.health]
   }
 ];
 
@@ -306,7 +384,6 @@ export const initialRequests = [
     requiredAmount: 25000,
     supportingDocuments: ["House_Damage_Photo.png"],
     address: "Fishermen Colony, Nagapattinam",
-    submittedDate: "2026-07-15",
     status: "Rejected"
   }
 ];
@@ -320,18 +397,23 @@ export const initialUsers = [
     email: "anand.v@gmail.com",
     address: "Anna Nagar West, Chennai",
     registrationDate: "2025-01-12",
-    totalDonationsCount: 18,
+    totalDonationsCount: 10,
     totalAmountDonated: 145000,
     preferredCategory: "Health Care",
+    donationModel: "One time Help",
     lastDonationDate: "2026-07-22",
-    submittedRequestsCount: 0,
-    participatedCampaignsCount: 5,
     status: "Active",
     donationHistory: [
-      { id: "TXN-8801", project: "Urgent Open Heart Surgery for Master Kavin", amount: 25000, date: "2026-07-22", method: "GPay" },
-      { id: "TXN-8740", project: "Engineering Degree Fee Support for Priyanka", amount: 50000, date: "2026-06-25", method: "UPI" }
+      { id: "TXN-8801", project: "Urgent Open Heart Surgery for Master Kavin", amount: 25000, receipt: "REC-2026-7891", date: "2026-07-22" },
+      { id: "TXN-8740", project: "Engineering Degree Fee Support for Priyanka", amount: 50000, receipt: "REC-2026-7840", date: "2026-06-25" },
+      { id: "TXN-8690", project: "Community Rice Bank for 200 Families", amount: 20000, receipt: "REC-2026-7790", date: "2026-05-18" },
+      { id: "TXN-8520", project: "Monthly Dialysis & Medicine Kit for Elders", amount: 15000, receipt: "REC-2026-7620", date: "2026-04-10" },
+      { id: "TXN-8410", project: "Digital Classroom & Laptops for Rural School", amount: 35000, receipt: "REC-2026-7510", date: "2026-03-05" }
     ],
-    requestHistory: []
+    requestHistory: [
+      { code: "ASU - 0067", title: "Karthik", goal: 100000, reached: 60000, status: "Completed" },
+      { code: "ASU - 0089", title: "Medical Emergency Help", goal: 50000, reached: 50000, status: "Completed" }
+    ]
   },
   {
     id: "USR-002",
@@ -341,18 +423,18 @@ export const initialUsers = [
     email: "lakshmi.priya@healthcare.org",
     address: "R.S. Puram, Coimbatore",
     registrationDate: "2025-03-20",
-    totalDonationsCount: 12,
+    totalDonationsCount: 8,
     totalAmountDonated: 98000,
     preferredCategory: "Education",
+    donationModel: "Monthly",
     lastDonationDate: "2026-07-18",
-    submittedRequestsCount: 1,
-    participatedCampaignsCount: 3,
     status: "Active",
     donationHistory: [
-      { id: "TXN-8802", project: "Community Rice Bank for 200 Families", amount: 20000, date: "2026-07-18", method: "Credit Card" }
+      { id: "TXN-8802", project: "Community Rice Bank for 200 Families", amount: 20000, receipt: "REC-2026-7892", date: "2026-07-18" },
+      { id: "TXN-8715", project: "Engineering Degree Fee Support for Priyanka", amount: 30000, receipt: "REC-2026-7815", date: "2026-06-15" }
     ],
     requestHistory: [
-      { id: "REQ-903", title: "Motorized Wheelchair for Paralyzed Senior Citizen", status: "Approved", date: "2026-07-19" }
+      { code: "ASU - 0092", title: "Lakshmi Priya - Health Camp Support", goal: 80000, reached: 80000, status: "Completed" }
     ]
   },
   {
@@ -366,12 +448,16 @@ export const initialUsers = [
     totalDonationsCount: 6,
     totalAmountDonated: 32000,
     preferredCategory: "Food Distribution",
+    donationModel: "Yearly",
     lastDonationDate: "2026-07-10",
-    submittedRequestsCount: 0,
-    participatedCampaignsCount: 2,
     status: "Active",
-    donationHistory: [],
-    requestHistory: []
+    donationHistory: [
+      { id: "TXN-8803", project: "Monthly Dialysis & Medicine Kit for Elders", amount: 10000, receipt: "REC-2026-7893", date: "2026-07-15" },
+      { id: "TXN-8650", project: "Warm Meals for Every Soul 2026", amount: 22000, receipt: "REC-2026-7750", date: "2026-05-01" }
+    ],
+    requestHistory: [
+      { code: "ASU - 0067", title: "Karthik", goal: 100000, reached: 60000, status: "Completed" }
+    ]
   },
   {
     id: "USR-004",
@@ -382,13 +468,14 @@ export const initialUsers = [
     address: "KK Nagar, Madurai",
     registrationDate: "2025-08-01",
     totalDonationsCount: 2,
-    totalAmountDonated: 5000,
+    totalAmountDonated: 12000,
     preferredCategory: "Elder Care",
-    lastDonationDate: "2026-06-04",
-    submittedRequestsCount: 2,
-    participatedCampaignsCount: 1,
-    status: "Suspended",
-    donationHistory: [],
+    donationModel: "One time Help",
+    lastDonationDate: "2026-07-11",
+    status: "Active",
+    donationHistory: [
+      { id: "TXN-8806", project: "Digital Classroom & Laptops for Rural School", amount: 12000, receipt: "REC-2026-7896", date: "2026-07-11" }
+    ],
     requestHistory: []
   },
   {
@@ -399,32 +486,15 @@ export const initialUsers = [
     email: "ramesh.k@gmail.com",
     address: "T. Nagar, Chennai",
     registrationDate: "2026-07-01",
-    totalDonationsCount: 0,
-    totalAmountDonated: 0,
+    totalDonationsCount: 1,
+    totalAmountDonated: 5000,
     preferredCategory: "Education",
-    lastDonationDate: "N/A",
-    submittedRequestsCount: 0,
-    participatedCampaignsCount: 0,
+    donationModel: "Monthly",
+    lastDonationDate: "2026-07-12",
     status: "Active",
-    donationHistory: [],
-    requestHistory: []
-  },
-  {
-    id: "USR-006",
-    profilePhoto: SVG_ICONS.avatar2,
-    fullName: "Priya Dharshini",
-    mobileNumber: "+91 97900 44556",
-    email: "priya.d@yahoo.com",
-    address: "Peelamedu, Coimbatore",
-    registrationDate: "2026-07-15",
-    totalDonationsCount: 0,
-    totalAmountDonated: 0,
-    preferredCategory: "Health Care",
-    lastDonationDate: "N/A",
-    submittedRequestsCount: 0,
-    participatedCampaignsCount: 0,
-    status: "Active",
-    donationHistory: [],
+    donationHistory: [
+      { id: "TXN-8805", project: "Urgent Open Heart Surgery for Master Kavin", amount: 5000, receipt: "REC-2026-7895", date: "2026-07-12" }
+    ],
     requestHistory: []
   }
 ];
@@ -434,6 +504,7 @@ export const initialTransactions = [
     id: "TXN-8801",
     userName: "Anand Viswanathan",
     projectName: "Urgent Open Heart Surgery for Master Kavin",
+    beneficiaryName: "Master Kavin",
     campaignName: "Free Cardiac Health Camp",
     amount: 25000,
     paymentMethod: "GPay",
@@ -445,6 +516,7 @@ export const initialTransactions = [
     id: "TXN-8802",
     userName: "Dr. Lakshmi Priya",
     projectName: "Community Rice Bank & Grocery Kits",
+    beneficiaryName: "Selvaraj M. (200 Families)",
     campaignName: "Warm Meals for Every Soul 2026",
     amount: 20000,
     paymentMethod: "Credit Card",
@@ -456,6 +528,7 @@ export const initialTransactions = [
     id: "TXN-8803",
     userName: "Karthik Subramanian",
     projectName: "Monthly Dialysis & Medicine Kit for Elders",
+    beneficiaryName: "Kamatchi Ammal",
     campaignName: "N/A",
     amount: 10000,
     paymentMethod: "PhonePe",
@@ -467,6 +540,7 @@ export const initialTransactions = [
     id: "TXN-8804",
     userName: "Saravanan V.",
     projectName: "Engineering Degree Fee Support for Priyanka",
+    beneficiaryName: "Priyanka S.",
     campaignName: "Kalvi Deepam School Kit Drive",
     amount: 15000,
     paymentMethod: "Paytm",
@@ -478,23 +552,49 @@ export const initialTransactions = [
     id: "TXN-8805",
     userName: "Ramesh Kannan",
     projectName: "Urgent Open Heart Surgery for Master Kavin",
+    beneficiaryName: "Master Kavin",
     campaignName: "N/A",
     amount: 5000,
     paymentMethod: "UPI",
     transactionDate: "2026-07-12 16:05",
-    paymentStatus: "Pending",
+    paymentStatus: "Success",
     receiptNo: "REC-2026-7895"
   },
   {
     id: "TXN-8806",
-    userName: "Deepa Sundaram",
-    projectName: "Community Rice Bank & Grocery Kits",
-    campaignName: "N/A",
-    amount: 2500,
-    paymentMethod: "Debit Card",
-    transactionDate: "2026-07-10 12:40",
-    paymentStatus: "Failed",
+    userName: "Meena Rajendran",
+    projectName: "Digital Classroom & Laptops for Rural School",
+    beneficiaryName: "Panchayat School Children",
+    campaignName: "Kalvi Deepam School Kit Drive",
+    amount: 12000,
+    paymentMethod: "NetBanking",
+    transactionDate: "2026-07-11 10:15",
+    paymentStatus: "Success",
     receiptNo: "REC-2026-7896"
+  },
+  {
+    id: "TXN-8807",
+    userName: "Priya Dharshini",
+    projectName: "Engineering Degree Fee Support for Priyanka",
+    beneficiaryName: "Priyanka S.",
+    campaignName: "N/A",
+    amount: 10000,
+    paymentMethod: "UPI",
+    transactionDate: "2026-07-09 15:30",
+    paymentStatus: "Success",
+    receiptNo: "REC-2026-7897"
+  },
+  {
+    id: "TXN-8808",
+    userName: "Sundaramurthy K.",
+    projectName: "Monthly Dialysis & Medicine Kit for Elders",
+    beneficiaryName: "Kamatchi Ammal",
+    campaignName: "N/A",
+    amount: 8000,
+    paymentMethod: "GPay",
+    transactionDate: "2026-07-08 11:20",
+    paymentStatus: "Success",
+    receiptNo: "REC-2026-7898"
   }
 ];
 

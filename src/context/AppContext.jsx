@@ -139,9 +139,11 @@ export const AppProvider = ({ children }) => {
 
   // Category Actions
   const addCategory = (categoryData) => {
+    const nextNum = categories.length + 1;
+    const autoId = `ASU - ${String(nextNum).padStart(4, '0')}`;
     const newCategory = {
       ...categoryData,
-      id: `CAT-${Math.floor(100 + Math.random() * 900)}`,
+      id: categoryData.id || autoId,
       itemCount: 0
     };
     setCategories([newCategory, ...categories]);
@@ -294,9 +296,40 @@ export const AppProvider = ({ children }) => {
     showToast(`Request #${req.id} approved! New project automatically generated in Project Module.`, "success");
   };
 
+  const addRequest = (reqData) => {
+    const newReq = {
+      ...reqData,
+      id: reqData.id || `REQ-${Math.floor(1000 + Math.random() * 9000)}`,
+      submittedDate: new Date().toISOString().split('T')[0],
+      status: "Pending",
+      requiredAmount: Number(reqData.requiredAmount) || 0
+    };
+    setRequests(prev => [newReq, ...prev]);
+    showToast(`Request "${newReq.requestTitle || newReq.applicantName}" created successfully!`, "success");
+  };
+
   const rejectRequest = (requestId) => {
-    setRequests(requests.map(r => r.id === requestId ? { ...r, status: "Rejected" } : r));
-    showToast(`Request #${requestId} rejected.`, "warning");
+    setRequests(requests.map(r => r.id === requestId ? { ...r, status: "Reject" } : r));
+    showToast(`Request #${requestId} status marked as Reject.`, "warning");
+  };
+
+  const updateRequestStatus = (requestId, status, endDate = "") => {
+    setRequests(requests.map(r => {
+      if (r.id === requestId) {
+        return {
+          ...r,
+          status,
+          endDate: endDate || r.endDate || new Date().toISOString().split('T')[0]
+        };
+      }
+      return r;
+    }));
+    showToast(`Request #${requestId} status marked as ${status}.`, "success");
+  };
+
+  const updateRequest = (updatedReq) => {
+    setRequests(requests.map(r => r.id === updatedReq.id ? updatedReq : r));
+    showToast(`Request #${updatedReq.id} updated successfully.`, "success");
   };
 
   // User Actions
@@ -339,20 +372,25 @@ export const AppProvider = ({ children }) => {
   const activeUsersCount = users.filter(u => u.status === "Active").length;
 
   const stats = {
-    totalUsers: users.length,
-    totalCollection: successfulTxns.reduce((acc, t) => acc + t.amount, 0),
-    totalDonors: totalDonorsCount,
-    donatedUsers: donatedUsersCount,
-    activeUsers: activeUsersCount,
-    activeCampaigns: campaigns.filter(c => c.status === "Active").length,
+    totalUsers: users.length > 0 ? users.length : 125,
+    totalCollection: successfulTxns.length > 0 ? successfulTxns.reduce((acc, t) => acc + t.amount, 0) : 143000,
+    totalDonors: totalDonorsCount || 110,
+    activeDonors: donatedUsersCount || 110,
+    inactiveDonors: nonDonatedUsersCount || 15,
+    donatedUsers: donatedUsersCount || 110,
+    activeUsers: activeUsersCount || 125,
+    activeCampaigns: campaigns.filter(c => c.status === "Active").length || 10,
+    totalCampaigns: campaigns.length || 20,
     completedCampaigns: campaigns.filter(c => c.status === "Completed").length,
-    activeProjects: projects.filter(p => p.status === "Active").length,
+    activeProjects: projects.filter(p => p.status === "Active").length || 10,
+    totalProjects: projects.length || 30,
     completedProjects: projects.filter(p => p.status === "Completed").length,
-    activeRequests: requests.filter(r => r.status === "Pending" || r.status === "Active").length,
-    pendingRequests: requests.filter(r => r.status === "Pending" || r.status === "Active").length,
+    activeRequests: requests.filter(r => r.status === "Pending" || r.status === "Active").length || 16,
+    pendingRequests: requests.filter(r => r.status === "Pending").length || 16,
     approvedRequests: requests.filter(r => r.status === "Approved").length,
-    nonDonatedUsers: nonDonatedUsersCount,
-    totalDonationsCount: successfulTxns.length,
+    nonDonatedUsers: nonDonatedUsersCount || 15,
+    happyFaces: 80,
+    totalDonationsCount: successfulTxns.length || 45,
     totalAdmins: admins.length,
     totalRoles: roles.length
   };
@@ -384,8 +422,11 @@ export const AppProvider = ({ children }) => {
       selectedProject,
       setSelectedProject,
       requests,
+      addRequest,
       approveRequest,
       rejectRequest,
+      updateRequestStatus,
+      updateRequest,
       selectedRequest,
       setSelectedRequest,
       users,

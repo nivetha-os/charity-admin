@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatDateDMY } from '../utils/dateFormatter';
 import { triggerSvgDownload, generateTransactionSvg } from '../utils/svgGenerator';
 import {
   Search,
   Download,
-  FileText,
   FileCode,
   ChevronLeft,
   ChevronRight,
-  Eye
+  Eye,
+  Calendar,
+  Filter,
+  RotateCcw
 } from 'lucide-react';
 
 export const TransactionPage = () => {
@@ -17,20 +20,42 @@ export const TransactionPage = () => {
   const { transactions, showToast } = useApp();
 
   const [searchTerm, setSearchTerm] = useState('');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [projectFilter, setProjectFilter] = useState('All');
   const [methodFilter, setMethodFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
-  const paymentMethods = ["GPay", "Paytm", "PhonePe", "UPI", "Credit Card", "Debit Card"];
+  const paymentMethods = ["GPay", "Paytm", "PhonePe", "UPI", "Credit Card", "Debit Card", "NetBanking"];
+
+  // Extract unique projects for filter dropdown
+  const uniqueProjects = Array.from(
+    new Set(transactions.map(t => t.projectName).filter(Boolean))
+  );
 
   const filteredTransactions = transactions.filter(t => {
-    const matchesSearch = t.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          t.userName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          t.projectName.toLowerCase().includes(searchTerm.toLowerCase());
+    // Search filter (Txn ID, Donor Name, Project Name)
+    const term = searchTerm.toLowerCase();
+    const matchesSearch = (t.id || '').toLowerCase().includes(term) ||
+                          (t.userName || '').toLowerCase().includes(term) ||
+                          (t.projectName || '').toLowerCase().includes(term);
+
+    // Project Wise filter
+    const matchesProject = projectFilter === 'All' || t.projectName === projectFilter;
+
+    // Payment Mode filter
     const matchesMethod = methodFilter === 'All' || t.paymentMethod === methodFilter;
-    const matchesStatus = statusFilter === 'All' || t.paymentStatus === statusFilter;
-    return matchesSearch && matchesMethod && matchesStatus;
+
+    // From Date & To Date filter
+    let matchesDate = true;
+    if (t.transactionDate) {
+      const txnDateStr = t.transactionDate.split(' ')[0]; // format YYYY-MM-DD
+      if (fromDate && txnDateStr < fromDate) matchesDate = false;
+      if (toDate && txnDateStr > toDate) matchesDate = false;
+    }
+
+    return matchesSearch && matchesProject && matchesMethod && matchesDate;
   });
 
   const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage) || 1;
@@ -39,31 +64,37 @@ export const TransactionPage = () => {
     currentPage * itemsPerPage
   );
 
+  const handleResetFilters = () => {
+    setSearchTerm('');
+    setFromDate('');
+    setToDate('');
+    setProjectFilter('All');
+    setMethodFilter('All');
+    setCurrentPage(1);
+  };
+
   const handleExportCSV = () => {
-    const headers = ["Txn ID,User Name,Project Name,Campaign Name,Amount,Payment Method,Date,Status\n"];
+    const headers = ["Txn ID,Donor Name,Project Name,Amount,Payment Mode,Date,Status\n"];
     const rows = filteredTransactions.map(t =>
-      `"${t.id}","${t.userName}","${t.projectName}","${t.campaignName || ''}",${t.amount},"${t.paymentMethod}","${t.transactionDate}","${t.paymentStatus}"`
+      `"${t.id}","${t.userName}","${t.projectName}",${t.amount},"${t.paymentMethod}","${t.transactionDate}","${t.paymentStatus}"`
     ).join("\n");
 
     const blob = new Blob([headers + rows], { type: 'text/csv' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Anbu_Transactions_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `Donation_Transactions_${new Date().toISOString().split('T')[0]}.csv`;
     a.click();
   };
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="space-y-6 pb-12 w-full">
       {/* Page Title & Export */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">
             Donation Transactions
           </h2>
-          <p className="text-sm font-semibold text-slate-500">
-            Real-time donation payments processed via mobile app payment gateways.
-          </p>
         </div>
 
         <button
@@ -75,61 +106,111 @@ export const TransactionPage = () => {
         </button>
       </div>
 
-      {/* Filters Bar */}
-      <div className="brand-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-5 h-5 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            type="text"
-            placeholder="Search Txn ID, donor, project..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:bg-white focus:border-[#E63946] outline-none"
-          />
+      {/* Filter Bar (Aligned in requested order: From Date, To Date, Project Wise, Payment Mode) */}
+      <div className="brand-card p-5 space-y-4 w-full">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4 text-[#E63946]" />
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-700">Filter Transactions</h3>
+          </div>
+          {(searchTerm || fromDate || toDate || projectFilter !== 'All' || methodFilter !== 'All') && (
+            <button
+              onClick={handleResetFilters}
+              className="text-xs font-bold text-[#E63946] hover:underline flex items-center gap-1"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Reset Filters
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-          {/* Payment Method Filter */}
-          <select
-            value={methodFilter}
-            onChange={(e) => setMethodFilter(e.target.value)}
-            className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:border-[#E63946] outline-none text-slate-800"
-          >
-            <option value="All">All Payment Methods</option>
-            {paymentMethods.map(m => (
-              <option key={m} value={m}>{m}</option>
-            ))}
-          </select>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs font-medium w-full">
+          
+          {/* 1. From Date */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 mb-1 flex items-center gap-1">
+              <Calendar className="w-3 h-3 text-[#E63946]" /> From Date
+            </label>
+            <input
+              type="date"
+              value={fromDate}
+              onChange={(e) => {
+                setFromDate(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:border-[#E63946] outline-none text-slate-800"
+            />
+          </div>
 
-          {/* Status Filter */}
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:border-[#E63946] outline-none text-slate-800"
-          >
-            <option value="All">All Payment Statuses</option>
-            <option value="Success">Success</option>
-            <option value="Pending">Pending</option>
-            <option value="Failed">Failed</option>
-            <option value="Refunded">Refunded</option>
-          </select>
+          {/* 2. To Date */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 mb-1 flex items-center gap-1">
+              <Calendar className="w-3 h-3 text-[#E63946]" /> To Date
+            </label>
+            <input
+              type="date"
+              value={toDate}
+              onChange={(e) => {
+                setToDate(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:border-[#E63946] outline-none text-slate-800"
+            />
+          </div>
+
+          {/* 3. Project Wise */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 mb-1">Project Wise</label>
+            <select
+              value={projectFilter}
+              onChange={(e) => {
+                setProjectFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:border-[#E63946] outline-none text-slate-800"
+            >
+              <option value="All">All Projects</option>
+              {uniqueProjects.map(p => (
+                <option key={p} value={p}>{p}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* 4. Payment Mode */}
+          <div>
+            <label className="block text-[11px] font-bold text-slate-500 mb-1">Payment Mode</label>
+            <select
+              value={methodFilter}
+              onChange={(e) => {
+                setMethodFilter(e.target.value);
+                setCurrentPage(1);
+              }}
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:border-[#E63946] outline-none text-slate-800"
+            >
+              <option value="All">All Payment Modes</option>
+              {paymentMethods.map(m => (
+                <option key={m} value={m}>{m}</option>
+              ))}
+            </select>
+          </div>
+
+         
         </div>
       </div>
 
       {/* Data Table */}
-      <div className="brand-card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+      <div className="brand-card overflow-hidden w-full">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full min-w-[950px] text-left border-collapse">
             <thead>
               <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-4 rounded-l-xl text-left">TRANSACTION ID</th>
-                <th className="py-3.5 px-4 text-left">DONOR NAME</th>
-                <th className="py-3.5 px-4 text-left">TARGET PROJECT / CAMPAIGN</th>
-                <th className="py-3.5 px-4 text-right">AMOUNT</th>
-                <th className="py-3.5 px-4 text-center">METHOD</th>
-                <th className="py-3.5 px-4 text-center">DATE & TIME</th>
-                <th className="py-3.5 px-4 text-center">STATUS</th>
-                <th className="py-3.5 px-4 text-right rounded-r-xl">ACTION</th>
+                <th className="py-3.5 px-4 rounded-l-xl text-left whitespace-nowrap">TRANSACTION ID</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">DONOR NAME</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">PROJECT NAME</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">AMOUNT (₹)</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">PAYMENT MODE</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">DATE & TIME</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">STATUS</th>
+                <th className="py-3.5 px-4 text-right rounded-r-xl whitespace-nowrap">ACTION</th>
               </tr>
             </thead>
 
@@ -137,30 +218,27 @@ export const TransactionPage = () => {
               {paginatedTransactions.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-8 text-center text-slate-500">
-                    No transaction records matching criteria.
+                    No transaction records found matching the filter criteria.
                   </td>
                 </tr>
               ) : (
                 paginatedTransactions.map((txn) => (
                   <tr key={txn.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3.5 px-4 text-left align-middle font-mono font-bold text-slate-900">{txn.id}</td>
-                    <td className="py-3.5 px-4 text-left align-middle font-bold text-slate-900">{txn.userName}</td>
-                    <td className="py-3.5 px-4 text-left align-middle max-w-xs">
-                      <div className="font-semibold text-slate-800 line-clamp-1">{txn.projectName}</div>
-                      {txn.campaignName && (
-                        <div className="text-[10px] text-slate-400">Drive: {txn.campaignName}</div>
-                      )}
+                    <td className="py-3.5 px-4 text-left align-middle font-mono font-bold text-slate-900 whitespace-nowrap">{txn.id}</td>
+                    <td className="py-3.5 px-4 text-left align-middle font-bold text-slate-900 whitespace-nowrap">{txn.userName}</td>
+                    <td className="py-3.5 px-4 text-left align-middle whitespace-nowrap">
+                      <div className="font-semibold text-slate-800">{txn.projectName}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-right align-middle font-black text-slate-900">
+                    <td className="py-3.5 px-4 text-right align-middle font-black text-emerald-600 text-base">
                       ₹{txn.amount.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3.5 px-4 text-center align-middle font-semibold text-slate-700">
-                      <span className="bg-slate-100 px-2.5 py-0.5 rounded text-[11px] inline-block">
+                      <span className="bg-slate-100 px-2.5 py-1 rounded-lg text-xs font-bold inline-block">
                         {txn.paymentMethod}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-center align-middle text-slate-500 font-medium">
-                      {txn.transactionDate}
+                    <td className="py-3.5 px-4 text-center align-middle text-slate-500 font-medium text-xs whitespace-nowrap">
+                      {formatDateDMY(txn.transactionDate)}
                     </td>
                     <td className="py-3.5 px-4 text-center align-middle">
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold inline-block ${
@@ -197,7 +275,7 @@ export const TransactionPage = () => {
                         <button
                           onClick={() => navigate(`/transactions/${txn.id}`)}
                           className="p-1.5 bg-slate-100 hover:bg-[#0F4C81] text-slate-700 hover:text-white rounded-lg transition-all"
-                          title="view details"
+                          title="View Receipt"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
