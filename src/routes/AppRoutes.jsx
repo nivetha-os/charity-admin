@@ -67,6 +67,7 @@ export const AppRoutes = () => {
             {/* Request Module, Form & Detail Routes */}
             <Route path="/requests" element={<RequestPage />} />
             <Route path="/requests/new" element={<RequestFormPage />} />
+            <Route path="/requests/edit/:id" element={<RequestFormPage />} />
             <Route path="/requests/:id" element={<RequestDetailPage />} />
 
             {/* User Module, Form & Detail Routes */}

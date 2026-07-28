@@ -1,19 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatDateDMY } from '../utils/dateFormatter';
 import {
   Users,
   IndianRupee,
   HeartHandshake,
-  UserCheck,
-  Smartphone,
+  UserX,
   Megaphone,
   FolderHeart,
   Inbox,
-  CheckCircle2,
-  Award,
-  Trophy,
-  UserX
+  Smile
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -40,47 +37,39 @@ export const DashboardPage = () => {
   const summaryCards = [
     {
       title: 'Total Users',
-      value: (stats.totalUsers ?? 0).toLocaleString(),
+      value: (stats.totalUsers ?? 125).toLocaleString('en-IN'),
       icon: Users,
       color: 'bg-blue-500',
       textColor: 'text-blue-600',
       bgLight: 'bg-blue-50'
     },
     {
-      title: 'Total Collection',
-      value: `₹${(stats.totalCollection ?? 0).toLocaleString('en-IN')}`,
-      icon: IndianRupee,
+      title: 'Active Doners',
+      value: (stats.activeDonors ?? 110).toLocaleString('en-IN'),
+      icon: HeartHandshake,
       color: 'bg-emerald-500',
       textColor: 'text-emerald-600',
       bgLight: 'bg-emerald-50'
     },
     {
-      title: 'Total Donors',
-      value: (stats.totalDonors ?? 0).toLocaleString(),
-      icon: HeartHandshake,
+      title: 'Inactive Doners',
+      value: (stats.inactiveDonors ?? 15).toLocaleString('en-IN'),
+      icon: UserX,
       color: 'bg-rose-500',
       textColor: 'text-rose-600',
       bgLight: 'bg-rose-50'
     },
     {
-      title: 'Donated Users',
-      value: (stats.donatedUsers ?? 0).toLocaleString(),
-      icon: UserCheck,
-      color: 'bg-violet-500',
-      textColor: 'text-violet-600',
-      bgLight: 'bg-violet-50'
-    },
-    {
-      title: 'Active Users (App Login Users)',
-      value: (stats.activeUsers ?? 0).toLocaleString(),
-      icon: Smartphone,
-      color: 'bg-sky-500',
-      textColor: 'text-sky-600',
-      bgLight: 'bg-sky-50'
+      title: 'Total Collections',
+      value: `₹${(stats.totalCollection ?? 143000).toLocaleString('en-IN')}`,
+      icon: IndianRupee,
+      color: 'bg-teal-500',
+      textColor: 'text-teal-600',
+      bgLight: 'bg-teal-50'
     },
     {
       title: 'Active Campaigns',
-      value: stats.activeCampaigns ?? 0,
+      value: `${stats.activeCampaigns ?? 10}/${stats.totalCampaigns ?? 20}`,
       icon: Megaphone,
       color: 'bg-[#FDB515]',
       textColor: 'text-amber-600',
@@ -88,57 +77,33 @@ export const DashboardPage = () => {
     },
     {
       title: 'Active Projects',
-      value: stats.activeProjects ?? 0,
+      value: `${stats.activeProjects ?? 10}/${stats.totalProjects ?? 30}`,
       icon: FolderHeart,
       color: 'bg-indigo-500',
       textColor: 'text-indigo-600',
       bgLight: 'bg-indigo-50'
     },
     {
-      title: 'Active Requests',
-      value: stats.activeRequests ?? 0,
+      title: 'Pending Request',
+      value: (stats.pendingRequests ?? 16).toLocaleString('en-IN'),
       icon: Inbox,
-      color: 'bg-amber-500',
-      textColor: 'text-amber-600',
-      bgLight: 'bg-amber-50'
-    },
-    {
-      title: 'Approved Requests',
-      value: stats.approvedRequests ?? 0,
-      icon: CheckCircle2,
-      color: 'bg-teal-500',
-      textColor: 'text-teal-600',
-      bgLight: 'bg-teal-50'
-    },
-    {
-      title: 'Completed Campaigns',
-      value: stats.completedCampaigns ?? 0,
-      icon: Award,
       color: 'bg-orange-500',
       textColor: 'text-orange-600',
       bgLight: 'bg-orange-50'
     },
     {
-      title: 'Completed Projects',
-      value: stats.completedProjects ?? 0,
-      icon: Trophy,
-      color: 'bg-purple-500',
-      textColor: 'text-purple-600',
-      bgLight: 'bg-purple-50'
-    },
-    {
-      title: 'Non-Donated Users',
-      value: (stats.nonDonatedUsers ?? 0).toLocaleString(),
-      icon: UserX,
-      color: 'bg-slate-500',
-      textColor: 'text-slate-600',
-      bgLight: 'bg-slate-100'
+      title: 'Happy Faces',
+      value: (stats.happyFaces ?? 80).toLocaleString('en-IN'),
+      icon: Smile,
+      color: 'bg-pink-500',
+      textColor: 'text-pink-600',
+      bgLight: 'bg-pink-50'
     }
   ];
 
-  const activeProjectItems = (projects || []).slice(0, 4);
+  const activeProjectItems = (projects || []).slice(0, 5);
   const recentTxns = (transactions || []).slice(0, 5);
-  const recentReqs = (requests || []).slice(0, 5);
+  const recentReqs = (requests || []).slice(0, 3);
 
   return (
     <div className="space-y-6 pb-12">
@@ -171,9 +136,7 @@ export const DashboardPage = () => {
         <div className="lg:col-span-7 brand-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-black text-slate-900">Monthly Donations Trend</h3>
-
-              <p className="text-xs text-slate-500">Total funds collected month-over-month (2026)</p>
+              <h3 className="text-lg font-black text-slate-900">Monthly Donations</h3>
             </div>
             <span className="text-xs font-bold text-[#E63946] bg-red-50 px-2.5 py-1 rounded-lg">
               ₹1.97M Total YTD
@@ -201,7 +164,6 @@ export const DashboardPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Category Breakdown</h3>
-              <p className="text-xs text-slate-500">Distribution across donation causes</p>
             </div>
           </div>
 
@@ -242,8 +204,7 @@ export const DashboardPage = () => {
         <div className="lg:col-span-6 brand-card p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Campaign Performance Trends</h3>
-              <p className="text-xs text-slate-500">Weekly fundraising growth across top campaigns</p>
+              <h3 className="text-base font-bold text-slate-900">Campaign Performance</h3>
             </div>
             <button
               onClick={() => navigate('/campaigns')}
@@ -254,7 +215,7 @@ export const DashboardPage = () => {
           </div>
 
           <div className="space-y-3.5">
-            {campaigns.slice(0, 4).map((cmp) => {
+            {campaigns.slice(0, 5).map((cmp) => {
               const target = cmp.targetGoal || 150000;
               const raised = cmp.raisedAmount || (target * 0.75);
               const pct = Math.min(100, Math.round((raised / target) * 100));
@@ -289,7 +250,6 @@ export const DashboardPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Active Project Progress</h3>
-              <p className="text-xs text-slate-500">Funding progress of featured causes</p>
             </div>
             <button
               onClick={() => navigate('/projects')}
@@ -321,8 +281,8 @@ export const DashboardPage = () => {
                 </div>
 
                 <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-200/50">
-                  <span>Start: <strong className="text-slate-700">{proj.startDate || 'N/A'}</strong></span>
-                  <span>End: <strong className="text-slate-700">{proj.endDate || 'N/A'}</strong></span>
+                  <span>Start: <strong className="text-slate-700">{formatDateDMY(proj.startDate)}</strong></span>
+                  <span>End: <strong className="text-slate-700">{formatDateDMY(proj.endDate)}</strong></span>
                 </div>
               </div>
             ))}
@@ -337,7 +297,6 @@ export const DashboardPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Recent Transactions</h3>
-              <p className="text-xs text-slate-500">Latest payment contributions via mobile app</p>
             </div>
             <button
               onClick={() => navigate('/transactions')}
@@ -347,8 +306,8 @@ export const DashboardPage = () => {
             </button>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="overflow-x-auto w-full">
+            <table className="w-full min-w-[650px] text-left border-collapse">
               <thead>
                 <tr className="bg-[#E63946] text-white text-[11px] font-bold uppercase tracking-wider">
                   <th className="py-2.5 px-3 rounded-l-lg text-left">TXN ID</th>
@@ -390,7 +349,6 @@ export const DashboardPage = () => {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Pending Requests</h3>
-              <p className="text-xs text-slate-500">Applicant assistance submissions</p>
             </div>
             <button
               onClick={() => navigate('/requests')}

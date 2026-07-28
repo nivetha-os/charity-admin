@@ -19,6 +19,8 @@ export const AdminUserFormPage = () => {
     status: 'Active'
   });
 
+  const [errors, setErrors] = useState({});
+
   useEffect(() => {
     if (isEditMode && existingAdmin) {
       setFormData({
@@ -33,7 +35,15 @@ export const AdminUserFormPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email) return;
+    const newErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'Validation msg: Admin Full Name is required';
+    if (!formData.email.trim()) newErrors.email = 'Validation msg: Official Email Address is required';
+    if (!formData.mobileNumber.trim()) newErrors.mobileNumber = 'Validation msg: Mobile Phone Number is required';
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
 
     if (isEditMode && existingAdmin) {
       editAdmin({ ...existingAdmin, ...formData });
@@ -62,16 +72,14 @@ export const AdminUserFormPage = () => {
               <UserCheck className="w-6 h-6 text-[#E63946]" />
               <span>{isEditMode ? 'Edit Admin Account' : 'Register New Admin Account'}</span>
             </h2>
-            <p className="text-xs font-semibold text-slate-500">
-              {isEditMode ? `Editing Admin #${id}` : 'Assign administrative access credentials and specify role responsibilities.'}
-            </p>
+           
           </div>
         </div>
       </div>
 
       {/* Form Card */}
       <div className="brand-card p-6 sm:p-8">
-        <form onSubmit={handleSubmit} className="space-y-5 text-sm font-medium">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5 text-sm font-medium">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
@@ -79,12 +87,15 @@ export const AdminUserFormPage = () => {
               </label>
               <input
                 type="text"
-                required
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="e.g. Ramesh S."
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:bg-white focus:border-[#E63946] outline-none"
+                onChange={(e) => {
+                  setFormData({ ...formData, name: e.target.value });
+                  if (errors.name) setErrors({ ...errors, name: null });
+                }}
+                placeholder="Enter Admin Full Name"
+                className={`w-full px-4 py-3 bg-slate-50 border ${errors.name ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-[#E63946] focus:bg-white'} rounded-xl font-semibold outline-none`}
               />
+              {errors.name && <p className="text-xs font-semibold text-[#E63946] mt-1">{errors.name}</p>}
             </div>
 
             <div>
@@ -93,12 +104,15 @@ export const AdminUserFormPage = () => {
               </label>
               <input
                 type="email"
-                required
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="ramesh@anbusuzhulagu.org"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:bg-white focus:border-[#E63946] outline-none"
+                onChange={(e) => {
+                  setFormData({ ...formData, email: e.target.value });
+                  if (errors.email) setErrors({ ...errors, email: null });
+                }}
+                placeholder="Enter Email Address"
+                className={`w-full px-4 py-3 bg-slate-50 border ${errors.email ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-[#E63946] focus:bg-white'} rounded-xl font-semibold outline-none`}
               />
+              {errors.email && <p className="text-xs font-semibold text-[#E63946] mt-1">{errors.email}</p>}
             </div>
           </div>
 
@@ -109,12 +123,15 @@ export const AdminUserFormPage = () => {
               </label>
               <input
                 type="tel"
-                required
                 value={formData.mobileNumber}
-                onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
-                placeholder="+91 98400 12345"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:bg-white focus:border-[#E63946] outline-none"
+                onChange={(e) => {
+                  setFormData({ ...formData, mobileNumber: e.target.value });
+                  if (errors.mobileNumber) setErrors({ ...errors, mobileNumber: null });
+                }}
+                placeholder="Enter Mobile Number"
+                className={`w-full px-4 py-3 bg-slate-50 border ${errors.mobileNumber ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-[#E63946] focus:bg-white'} rounded-xl font-semibold outline-none`}
               />
+              {errors.mobileNumber && <p className="text-xs font-semibold text-[#E63946] mt-1">{errors.mobileNumber}</p>}
             </div>
 
             <div>
@@ -142,8 +159,8 @@ export const AdminUserFormPage = () => {
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
               className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:border-[#E63946] outline-none text-slate-800"
             >
-              <option value="Active">Active (Can log into Admin Portal)</option>
-              <option value="Inactive">Inactive (Access Suspended)</option>
+              <option value="Active">Active </option>
+              <option value="Inactive">Inactive </option>
             </select>
           </div>
 

@@ -23,14 +23,14 @@ export const Sidebar = ({ isOpen, setIsOpen }) => {
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: null },
+    { path: '/roles', label: 'Roles & Permissions', icon: ShieldCheck, badge: null },
     { path: '/categories', label: 'Categories', icon: Tag, badge: null },
     { path: '/campaigns', label: 'Campaigns', icon: Megaphone, badge: null },
     { path: '/projects', label: 'Projects', icon: FolderHeart, badge: null },
     { path: '/requests', label: 'Requests', icon: Inbox, badge: stats.pendingRequests, badgeColor: 'bg-[#E63946]' },
     { path: '/users', label: 'Users', icon: Users, badge: null },
     { path: '/transactions', label: 'Transactions', icon: CreditCard, badge: null },
-    { path: '/reports', label: 'Reports', icon: BarChart3, badge: null },
-    { path: '/roles', label: 'Roles & Permissions', icon: ShieldCheck, badge: null }
+    { path: '/reports', label: 'Reports', icon: BarChart3, badge: null }
   ];
 
   const handleNavClick = () => {

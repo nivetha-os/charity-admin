@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatDateDMY } from '../utils/dateFormatter';
 import {
   Search,
-  Plus,
   Eye,
+  Edit,
   CheckCircle2,
   XCircle,
+  Clock,
+  PauseCircle,
+  PlayCircle,
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
@@ -16,8 +20,7 @@ export const RequestPage = () => {
   const {
     requests,
     categories,
-    approveRequest,
-    rejectRequest
+    updateRequestStatus
   } = useApp();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -27,9 +30,9 @@ export const RequestPage = () => {
   const itemsPerPage = 6;
 
   const filteredRequests = requests.filter(r => {
-    const matchesSearch = r.applicantName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          r.requestTitle.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          r.mobileNumber.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = (r.applicantName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          (r.requestTitle || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          (r.mobileNumber || '').toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === 'All' || r.status === statusFilter;
     const matchesCat = categoryFilter === 'All' || r.category === categoryFilter;
     return matchesSearch && matchesStatus && matchesCat;
@@ -41,30 +44,29 @@ export const RequestPage = () => {
     currentPage * itemsPerPage
   );
 
+  const statusStyles = {
+    Completed: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    Active: 'bg-blue-100 text-blue-800 border-blue-200',
+    Hold: 'bg-purple-100 text-purple-800 border-purple-200',
+    Pending: 'bg-amber-100 text-amber-800 border-amber-200',
+    Reject: 'bg-red-100 text-red-800 border-red-200',
+    Rejected: 'bg-red-100 text-red-800 border-red-200',
+    Approved: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+  };
+
   return (
-    <div className="space-y-6 pb-12">
-      {/* Page Title & Action */}
+    <div className="space-y-6 pb-12 w-full">
+      {/* Page Title */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-black text-slate-900 tracking-tight">
             Assistance Request Management
           </h2>
-          <p className="text-sm font-semibold text-slate-500">
-            Review financial support applications submitted by registered mobile app users.
-          </p>
         </div>
-
-        <button
-          onClick={() => navigate('/requests/new')}
-          className="px-4 py-2.5 bg-gradient-to-r from-[#E63946] to-[#d62839] hover:from-[#d62839] hover:to-[#c01f2f] text-white rounded-xl font-bold text-sm shadow-lg shadow-[#E63946]/20 transition-all flex items-center gap-2"
-        >
-          <Plus className="w-5 h-5" />
-          <span>New Application Form</span>
-        </button>
       </div>
 
       {/* Filters Bar */}
-      <div className="brand-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="brand-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4 w-full">
         <div className="relative w-full sm:w-80">
           <Search className="w-5 h-5 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -77,17 +79,21 @@ export const RequestPage = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:border-[#E63946] outline-none text-slate-800"
           >
             <option value="All">All Statuses</option>
-            <option value="Pending">Pending ({requests.filter(r => r.status === 'Pending').length})</option>
-            <option value="Approved">Approved</option>
-            <option value="Rejected">Rejected</option>
+            <option value="Pending">Pending</option>
+            <option value="Active">Active</option>
+            <option value="Hold">Hold</option>
+            <option value="Completed">Completed</option>
+            <option value="Reject">Reject</option>
           </select>
 
+          {/* Category Filter */}
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
@@ -102,89 +108,98 @@ export const RequestPage = () => {
       </div>
 
       {/* Data Table */}
-      <div className="brand-card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+      <div className="brand-card p-0 overflow-hidden w-full max-w-full">
+        <div className="overflow-x-auto w-full max-w-full pb-2">
+          <table className="w-full min-w-[1050px] text-left border-collapse">
             <thead>
               <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-4 rounded-l-xl text-left">S.NO & REQUEST ID</th>
-                <th className="py-3.5 px-4 text-left">APPLICANT & CONTACT</th>
-                <th className="py-3.5 px-4 text-left">CATEGORY & TITLE</th>
-                <th className="py-3.5 px-4 text-right">REQUIRED AMOUNT</th>
-                <th className="py-3.5 px-4 text-center">STATUS</th>
-                <th className="py-3.5 px-4 text-right rounded-r-xl">ACTION</th>
+                <th className="py-3.5 px-4 rounded-l-xl text-center whitespace-nowrap w-16">S.NO</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">REQUEST ID</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">APPLICANT</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">CATEGORY & TITLE</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">REQUIRED AMOUNT</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">STATUS</th>
+                <th className="py-3.5 px-4 text-right rounded-r-xl whitespace-nowrap">ACTION</th>
               </tr>
             </thead>
 
             <tbody className="divide-y divide-slate-100 text-sm font-medium">
               {paginatedRequests.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-500">
+                  <td colSpan={7} className="py-8 text-center text-slate-500">
                     No requests found matching current filter criteria.
                   </td>
                 </tr>
               ) : (
-                paginatedRequests.map((req) => (
-                  <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3.5 px-4 text-left align-middle">
-                      <div className="font-mono font-bold text-slate-900">{req.id}</div>
-                      <div className="text-[10px] text-slate-400">{req.submittedDate}</div>
-                    </td>
-                    <td className="py-3.5 px-4 text-left align-middle">
+                paginatedRequests.map((req, index) => {
+                  const slNo = (currentPage - 1) * itemsPerPage + index + 1;
+
+                  return (
+                    <tr key={req.id} className="hover:bg-slate-50/70 transition-colors">
+                      {/* 1. S.No */}
+                      <td className="py-3.5 px-4 font-mono font-bold text-slate-500 text-center align-middle">{slNo}</td>
+
+                      {/* 2. Request ID & Date */}
+                      <td className="py-3.5 px-4 text-left align-middle whitespace-nowrap">
+                        <div className="font-mono font-bold text-slate-900">{req.id}</div>
+                        <div className="text-[10px] text-slate-400 font-medium">{formatDateDMY(req.submittedDate)}</div>
+                      </td>
+
+                    <td className="py-3.5 px-4 text-left align-middle whitespace-nowrap">
                       <div className="font-bold text-slate-900">{req.applicantName}</div>
                       <div className="text-[10px] text-slate-500 font-mono">{req.mobileNumber}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-left align-middle max-w-xs">
+
+                    <td className="py-3.5 px-4 text-left align-middle whitespace-nowrap">
                       <span className="text-[10px] font-bold text-[#0F4C81] uppercase bg-blue-50 px-2 py-0.5 rounded">
                         {req.category}
                       </span>
-                      <div className="font-semibold text-slate-800 line-clamp-1 mt-1">{req.requestTitle}</div>
+                      <div className="font-semibold text-slate-800 mt-1">{req.requestTitle}</div>
                     </td>
+
                     <td className="py-3.5 px-4 text-right align-middle font-black text-slate-900">
-                      ₹{req.requiredAmount.toLocaleString('en-IN')}
+                      ₹{(req.requiredAmount || 0).toLocaleString('en-IN')}
                     </td>
+
+                    {/* Quick Status Mark As Selector */}
                     <td className="py-3.5 px-4 text-center align-middle">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
-                        req.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
-                        req.status === 'Pending' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700'
-                      }`}>
-                        {req.status}
-                      </span>
+                      <select
+                        value={req.status}
+                        onChange={(e) => updateRequestStatus(req.id, e.target.value)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold outline-none border cursor-pointer ${statusStyles[req.status] || 'bg-slate-100 text-slate-800 border-slate-200'}`}
+                      >
+                        <option value="Pending">Pending</option>
+                        <option value="Active">Active</option>
+                        <option value="Hold">Hold</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Reject">Reject</option>
+                      </select>
                     </td>
+
                     <td className="py-3.5 px-4 text-right align-middle">
                       <div className="flex items-center justify-end gap-2">
                         <button
-                          onClick={() => navigate(`/requests/${req.id}`)}
-                          className="p-1.5 text-slate-600 hover:text-[#0F4C81] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-                          title="view details"
+                          onClick={() => navigate(`/requests/edit/${req.id}`)}
+                          className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-colors"
+                          title="Edit Request"
                         >
-                          <Eye className="w-4 h-4" />
+                          <Edit className="w-4 h-4" />
                         </button>
 
-                        {req.status === 'Pending' && (
-                          <>
-                            <button
-                              onClick={() => approveRequest(req.id)}
-                              className="p-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-xs transition-colors"
-                              title="approve"
-                            >
-                              <CheckCircle2 className="w-4 h-4" />
-                            </button>
-                            <button
-                              onClick={() => rejectRequest(req.id)}
-                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                              title="delete"
-                            >
-                              <XCircle className="w-4 h-4" />
-                            </button>
-                          </>
-                        )}
+                        <button
+                          onClick={() => navigate(`/requests/${req.id}`)}
+                          className="px-3 py-1.5 bg-[#0F4C81] hover:bg-[#0c3d68] text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs transition-colors"
+                          title="View Request Details"
+                        >
+                          <Eye className="w-3.5 h-3.5" /> 
+                        </button>
                       </div>
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
+                );
+              })
+            )}
+          </tbody>
           </table>
         </div>
 
