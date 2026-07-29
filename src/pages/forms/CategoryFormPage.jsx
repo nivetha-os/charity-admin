@@ -115,7 +115,7 @@ export const CategoryFormPage = () => {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Tag className="w-6 h-6 text-[#E63946]" />
+              
               <span>{isEditMode ? 'Edit Category' : 'Add New Category'}</span>
             </h2>
           </div>

@@ -138,9 +138,7 @@ export const DashboardPage = () => {
             <div>
               <h3 className="text-lg font-black text-slate-900">Monthly Donations</h3>
             </div>
-            <span className="text-xs font-bold text-[#E63946] bg-red-50 px-2.5 py-1 rounded-lg">
-              ₹1.97M Total YTD
-            </span>
+            
           </div>
 
           <div className="h-64 w-full pt-2">

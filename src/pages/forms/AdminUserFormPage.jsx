@@ -69,7 +69,7 @@ export const AdminUserFormPage = () => {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <UserCheck className="w-6 h-6 text-[#E63946]" />
+             
               <span>{isEditMode ? 'Edit Admin Account' : 'Register New Admin Account'}</span>
             </h2>
            

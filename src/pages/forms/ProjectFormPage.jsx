@@ -130,7 +130,7 @@ export const ProjectFormPage = () => {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <FolderHeart className="w-6 h-6 text-[#E63946]" />
+              
               <span>{isEditMode ? 'Edit Charity Project' : 'Create Charity Project'}</span>
             </h2>
           </div>

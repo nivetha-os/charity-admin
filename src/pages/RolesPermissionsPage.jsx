@@ -81,21 +81,21 @@ export const RolesPermissionsPage = () => {
       </div>
 
       {/* Roles Table */}
-      <div className="brand-card overflow-hidden w-full">
+      <div className="brand-card p-0 overflow-hidden w-full">
         <div className="overflow-x-auto w-full">
-          <table className="w-full min-w-[700px] text-left border-collapse">
+          <table className="w-full text-left border-collapse table-fixed min-w-[650px]">
             <thead>
               <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-6 rounded-l-xl w-20">S.NO</th>
-                <th className="py-3.5 px-6">ROLE NAME</th>
-                <th className="py-3.5 px-6 text-center">NO OF USERS</th>
-                <th className="py-3.5 px-6 text-right rounded-r-xl w-36">ACTION</th>
+                <th className="py-3.5 px-6 rounded-l-xl text-center w-[15%] align-middle whitespace-nowrap">S.NO</th>
+                <th className="py-3.5 px-6 text-left w-[35%] align-middle whitespace-nowrap">ROLE NAME</th>
+                <th className="py-3.5 px-6 text-center w-[25%] align-middle whitespace-nowrap">NO OF USERS</th>
+                <th className="py-3.5 px-6 text-center rounded-r-xl w-[25%] align-middle whitespace-nowrap">ACTION</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm font-medium">
               {filteredRoles.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-8 text-center text-slate-500 font-semibold">
+                  <td colSpan={4} className="py-8 text-center text-slate-500 font-semibold align-middle">
                     No roles found matching search filter.
                   </td>
                 </tr>
@@ -106,28 +106,31 @@ export const RolesPermissionsPage = () => {
                   return (
                     <tr
                       key={role.id || idx}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      className="hover:bg-slate-50/80 transition-colors"
                     >
-                      <td className="py-4 px-6 font-bold text-slate-600">{idx + 1}</td>
-                      <td className="py-4 px-6 font-extrabold text-slate-900">
+                      <td className="py-4 px-6 text-center align-middle font-mono font-bold text-slate-500">
+                        {idx + 1}
+                      </td>
+                      <td className="py-4 px-6 text-left align-middle font-extrabold text-slate-900">
                         {role.name}
                       </td>
 
                       {/* NO OF USERS as an interactive button */}
-                      <td className="py-4 px-6 text-center">
+                      <td className="py-4 px-6 text-center align-middle">
                         <button
                           type="button"
                           onClick={() => setSelectedRoleForUsers(role)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-[#0F4C81] hover:text-white text-slate-800 font-black rounded-xl text-xs border border-slate-200 shadow-xs transition-all cursor-pointer"
-                          title="Click to view assigned users & manage disable/enable status"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-100 hover:bg-[#0F4C81] hover:text-white text-slate-800 font-black rounded-xl text-xs border border-slate-200 shadow-xs transition-all cursor-pointer"
+                          title="Click to view assigned users"
                         >
                           <Users className="w-3.5 h-3.5" />
                           <span>{userCount}</span>
                         </button>
                       </td>
 
-                      <td className="py-4 px-6 text-right">
-                        <div className="flex items-center justify-end gap-2">
+                      {/* ACTION Column - Perfectly Centered */}
+                      <td className="py-4 px-6 text-center align-middle">
+                        <div className="flex items-center justify-center gap-3">
                           <button
                             onClick={() => navigate('/roles/admins/new')}
                             className="p-2 text-slate-600 hover:text-[#0F4C81] hover:bg-slate-100 rounded-lg transition-colors"
@@ -181,7 +184,7 @@ export const RolesPermissionsPage = () => {
 
               <button
                 onClick={() => setSelectedRoleForUsers(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 bg-slate-100 rounded-xl transition-colors"
+                className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -192,22 +195,26 @@ export const RolesPermissionsPage = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+                    <th className="py-3 px-4 text-center w-16 rounded-l-xl">S.NO</th>
                     <th className="py-3 px-4">USER NAME</th>
                     <th className="py-3 px-4">EMAIL / MOBILE</th>
                     <th className="py-3 px-4 text-center">STATUS</th>
-                    <th className="py-3 px-4 text-right">ACTION</th>
+                    <th className="py-3 px-4 text-right rounded-r-xl">ACTION</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs font-semibold">
                   {getRoleUsers(selectedRoleForUsers).length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-slate-400 font-medium">
+                      <td colSpan={5} className="py-8 text-center text-slate-400 font-medium">
                         No admin accounts currently assigned to this role.
                       </td>
                     </tr>
                   ) : (
-                    getRoleUsers(selectedRoleForUsers).map((admin) => (
+                    getRoleUsers(selectedRoleForUsers).map((admin, idx) => (
                       <tr key={admin.id} className="hover:bg-slate-50">
+                        <td className="py-3 px-4 text-center font-mono font-bold text-slate-500">
+                          {idx + 1}
+                        </td>
                         <td className="py-3 px-4 font-bold text-slate-900">
                           {admin.name || admin.fullName}
                         </td>

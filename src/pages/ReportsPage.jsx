@@ -47,7 +47,8 @@ export const ReportsPage = () => {
     switch (activeReportType) {
       case 'donations':
       case 'transactions':
-        return transactions.map(t => ({
+        return transactions.map((t, i) => ({
+          sno: i + 1,
           col1: t.id,
           col2: t.userName,
           col3: t.projectName,
@@ -57,7 +58,8 @@ export const ReportsPage = () => {
           col7: t.paymentStatus
         }));
       case 'projects':
-        return projects.map(p => ({
+        return projects.map((p, i) => ({
+          sno: i + 1,
           col1: p.id,
           col2: p.name,
           col3: p.category,
@@ -67,7 +69,8 @@ export const ReportsPage = () => {
           col7: p.status
         }));
       case 'campaigns':
-        return campaigns.map(c => ({
+        return campaigns.map((c, i) => ({
+          sno: i + 1,
           col1: c.id,
           col2: c.name,
           col3: c.category,
@@ -77,7 +80,8 @@ export const ReportsPage = () => {
           col7: c.status
         }));
       case 'users':
-        return users.map(u => ({
+        return users.map((u, i) => ({
+          sno: i + 1,
           col1: u.id,
           col2: u.fullName,
           col3: u.email,
@@ -87,7 +91,8 @@ export const ReportsPage = () => {
           col7: u.status
         }));
       case 'requests':
-        return requests.map(r => ({
+        return requests.map((r, i) => ({
+          sno: i + 1,
           col1: r.id,
           col2: r.applicantName,
           col3: r.category,
@@ -105,15 +110,15 @@ export const ReportsPage = () => {
     switch (activeReportType) {
       case 'donations':
       case 'transactions':
-        return ["Txn ID", "Donor", "Project", "Amount", "Method", "Date", "Status"];
+        return ["S.NO", "Txn ID", "Donor", "Project", "Amount", "Method", "Date", "Status"];
       case 'projects':
-        return ["Project ID", "Project Name", "Category", "Goal", "Raised", "Progress", "Status"];
+        return ["S.NO", "Project ID", "Project Name", "Category", "Goal", "Raised", "Progress", "Status"];
       case 'campaigns':
-        return ["Campaign ID", "Campaign Name", "Category", "Location", "Duration", "Visibility", "Status"];
+        return ["S.NO", "Campaign ID", "Campaign Name", "Category", "Location", "Duration", "Visibility", "Status"];
       case 'users':
-        return ["User ID", "Full Name", "Email", "Total Donated", "Count", "Preferred Cause", "Status"];
+        return ["S.NO", "User ID", "Full Name", "Email", "Total Donated", "Count", "Preferred Cause", "Status"];
       case 'requests':
-        return ["Request ID", "Applicant", "Category", "Required Amount", "Submitted Date", "Mobile", "Status"];
+        return ["S.NO", "Request ID", "Applicant", "Category", "Required Amount", "Submitted Date", "Mobile", "Status"];
       default:
         return [];
     }
