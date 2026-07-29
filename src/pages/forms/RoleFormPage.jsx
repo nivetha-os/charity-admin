@@ -139,9 +139,9 @@ export const RoleFormPage = () => {
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
-        {/* Card 1: Role Name & Status */}
+        {/* Card 1: Role Name */}
         <div className="brand-card p-6 sm:p-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="w-full max-w-md">
             <div>
               <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
                 Role Name <span className="text-[#E63946]">*</span>
@@ -161,20 +161,6 @@ export const RoleFormPage = () => {
               {errors.name && (
                 <p className="text-xs font-semibold text-[#E63946] mt-1.5">{errors.name}</p>
               )}
-            </div>
-
-            <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
-                Status
-              </label>
-              <select
-                value={formData.status}
-                onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:border-[#E63946] outline-none text-slate-800 cursor-pointer transition-colors"
-              >
-                <option value="Active">Active</option>
-                <option value="Inactive">Inactive</option>
-              </select>
             </div>
           </div>
         </div>

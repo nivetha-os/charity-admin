@@ -93,7 +93,7 @@ export const ProjectPage = () => {
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
-              setCurrentPage(1);
+             
             }}
             className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:bg-white focus:border-[#E63946] outline-none"
           />
@@ -254,21 +254,26 @@ export const ProjectPage = () => {
         /* Table View */
         <div className="brand-card p-0 overflow-hidden w-full max-w-full">
           <div className="overflow-x-auto w-full max-w-full pb-2">
-            <table className="w-full min-w-[1100px] text-left border-collapse">
+            <table className="w-full min-w-[1200px] text-left border-collapse">
               <thead>
                 <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
-                  <th className="py-3.5 px-4 rounded-l-xl text-left whitespace-nowrap">PROJECT TITLE</th>
+                  <th className="py-3.5 px-4 text-center w-14 rounded-l-xl whitespace-nowrap">S.NO</th>
+                  <th className="py-3.5 px-4 text-left whitespace-nowrap">PROJECT TITLE</th>
                   <th className="py-3.5 px-4 text-left whitespace-nowrap">CATEGORY</th>
                   <th className="py-3.5 px-4 text-left whitespace-nowrap">BENEFICIARY NAME</th>
                   <th className="py-3.5 px-4 text-center whitespace-nowrap">DONATION MODEL</th>
-                  <th className="py-3.5 px-4 text-right whitespace-nowrap">GOAL & ACHIEVED</th>
+                  <th className="py-3.5 px-4 text-right whitespace-nowrap">GOAL AMOUNT</th>
+                  <th className="py-3.5 px-4 text-right whitespace-nowrap">ACHIEVED AMOUNT</th>
                   <th className="py-3.5 px-4 text-center whitespace-nowrap">END DATE</th>
                   <th className="py-3.5 px-4 text-right rounded-r-xl whitespace-nowrap">ACTION</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm font-medium">
-                {paginatedProjects.map((p) => (
+                {paginatedProjects.map((p, idx) => (
                   <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3.5 px-4 text-center align-middle font-mono font-bold text-slate-500 text-xs whitespace-nowrap">
+                      {(currentPage - 1) * itemsPerPage + idx + 1}
+                    </td>
                     <td className="py-3.5 px-4 text-left align-middle font-bold text-slate-900 whitespace-nowrap">{p.name}</td>
                     <td className="py-3.5 px-4 text-left align-middle text-xs font-semibold text-slate-700 whitespace-nowrap">{p.category}</td>
                     <td className="py-3.5 px-4 text-left align-middle text-xs font-bold text-slate-800 whitespace-nowrap">{p.beneficiaryName}</td>
@@ -277,9 +282,11 @@ export const ProjectPage = () => {
                         {p.donationType || 'One time'}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-right align-middle">
-                      <p className="font-black text-emerald-600">₹{p.raisedAmount?.toLocaleString('en-IN')}</p>
-                      <p className="text-[10px] text-slate-400">Goal: ₹{p.goalAmount?.toLocaleString('en-IN')}</p>
+                    <td className="py-3.5 px-4 text-right align-middle text-slate-600 font-extrabold text-xs whitespace-nowrap">
+                      ₹{(p.goalAmount || 0).toLocaleString('en-IN')}
+                    </td>
+                    <td className="py-3.5 px-4 text-right align-middle font-black text-emerald-600 text-xs whitespace-nowrap">
+                      ₹{(p.raisedAmount || 0).toLocaleString('en-IN')}
                     </td>
                     <td className="py-3.5 px-4 text-center align-middle text-xs font-semibold text-slate-600 whitespace-nowrap">
                       {formatDateDMY(p.endDate)}

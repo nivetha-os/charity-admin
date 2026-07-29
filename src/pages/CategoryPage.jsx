@@ -265,10 +265,10 @@ export const CategoryPage = () => {
                 Cannot Delete Category
               </h3>
               <p className="text-sm font-bold text-slate-700 bg-red-50 p-3.5 rounded-xl border border-red-200/80">
-                Remove All the Projects then only i can able to allow Delete
+                Please remove all projects before deleting. Only then will I be able to allow deletion.
               </p>
               <p className="text-xs font-semibold text-slate-500 pt-1">
-                Category <span className="font-extrabold text-slate-900">"{deleteErrorPopup.categoryName}"</span> currently has {deleteErrorPopup.linkedCount} linked project(s).
+                Category <span className="font-extrabold text-slate-900">"{deleteErrorPopup.categoryName}"</span> currently has {deleteErrorPopup.linkedCount} linked projects.
               </p>
             </div>
 

@@ -72,18 +72,31 @@ export const initialCampaigns = [
     category: "Food Distribution",
     eventName: "Mega Annadhanam Drive",
     organizer: "Anbu Suzh Ulagu Trust",
-    contactPerson: "Ramesh Kumar (Project Coordinator)",
+    contactPerson: "Ramesh Kumar ",
     contactNumber: "+91 98401 23456",
     location: "Koyambedu, Chennai",
     mapLink: "https://maps.google.com/?q=Koyambedu+Chennai",
     startDate: "2026-08-01",
     endDate: "2026-08-15",
-    startDateTime: "2026-08-01T09:00",
-    endDateTime: "2026-08-15T18:00",
+    startDateTime: "2026-08-01T 9:00",
+    endDateTime: "2026-08-15T 8:00",
     description: "A 15-day continuous food distribution drive serving over 10,000 hot nutritious meals to daily wage workers, homeless, and street children across Chennai metro stations.\n\nOur team of volunteers works round-the-clock preparing freshly cooked meals, packaging them hygienically, and dispatching mobile distribution vans to underserved areas.\n\nEach meal kit contains Sambar Rice, Curd Rice, Poriyal, Water Bottle, and Chikki snacks. Together, we ensure no one sleeps hungry in our city.",
     status: "Active",
     isPublished: true,
-    gallery: [SVG_ICONS.food, SVG_ICONS.health]
+    gallery: [SVG_ICONS.food, SVG_ICONS.health],
+    volunteers: [
+      { sNo: 1, name: "Arun Kumar", phone: "+91 98401 12345", date: "2026-07-25", status: "Approved" },
+      { sNo: 2, name: "Priya Dharshini", phone: "+91 97100 88776", date: "2026-07-26", status: "Approved" },
+      { sNo: 3, name: "Karthik Subramanian", phone: "+91 93821 54321", date: "2026-07-27", status: "Pending" },
+      { sNo: 4, name: "Meena Rajendran", phone: "+91 91760 33221", date: "2026-07-28", status: "Approved" }
+    ],
+    participants: [
+      { sNo: 1, name: "Selvamani M.", phone: "+91 98765 11223", date: "2026-08-01", status: "Attended" },
+      { sNo: 2, name: "Mariammal P.", phone: "+91 98400 44332", date: "2026-08-02", status: "Attended" },
+      { sNo: 3, name: "Ganesan R.", phone: "+91 97111 22334", date: "2026-08-03", status: "Registered" },
+      { sNo: 4, name: "Devi K.", phone: "+91 91234 88990", date: "2026-08-04", status: "Attended" },
+      { sNo: 5, name: "Murugesh S.", phone: "+91 94455 66778", date: "2026-08-05", status: "Registered" }
+    ]
   },
   {
     id: "CMP-102",
@@ -103,7 +116,17 @@ export const initialCampaigns = [
     description: "Providing 2,000 rural government school children with school bags, notebooks, stationery, shoes, and water bottles for the academic year.\n\nEmpowering underprivileged children to continue their primary education without financial barrier.",
     status: "Upcoming",
     isPublished: true,
-    gallery: [SVG_ICONS.education]
+    gallery: [SVG_ICONS.education],
+    volunteers: [
+      { sNo: 1, name: "Suresh Babu", phone: "+91 94432 11099", date: "2026-07-20", status: "Approved" },
+      { sNo: 2, name: "Anita Ramesh", phone: "+91 98456 78901", date: "2026-07-22", status: "Pending" },
+      { sNo: 3, name: "Venkatesh K.", phone: "+91 91234 56789", date: "2026-07-24", status: "Approved" }
+    ],
+    participants: [
+      { sNo: 1, name: "Kavitha Viswanathan", phone: "+91 98410 99887", date: "2026-08-10", status: "Registered" },
+      { sNo: 2, name: "Deepak Raj", phone: "+91 97100 55443", date: "2026-08-11", status: "Registered" },
+      { sNo: 3, name: "Shanthi Mohan", phone: "+91 93821 22110", date: "2026-08-12", status: "Attended" }
+    ]
   },
   {
     id: "CMP-103",
@@ -123,7 +146,17 @@ export const initialCampaigns = [
     description: "Specialist cardiologists conducted free ECG, Echo, blood pressure and sugar tests for over 1,200 rural elders with free medication distribution.",
     status: "Completed",
     isPublished: true,
-    gallery: [SVG_ICONS.health]
+    gallery: [SVG_ICONS.health],
+    volunteers: [
+      { sNo: 1, name: "Dr. Anand Raj", phone: "+91 98410 99887", date: "2026-07-02", status: "Approved" },
+      { sNo: 2, name: "Kavitha S.", phone: "+91 94440 12345", date: "2026-07-05", status: "Approved" },
+      { sNo: 3, name: "Saravanan V.", phone: "+91 96555 43210", date: "2026-07-10", status: "Approved" }
+    ],
+    participants: [
+      { sNo: 1, name: "Ramanathan M.", phone: "+91 98402 33445", date: "2026-07-01", status: "Attended" },
+      { sNo: 2, name: "Kamatchi Ammal", phone: "+91 94433 22110", date: "2026-07-03", status: "Attended" },
+      { sNo: 3, name: "Subbiah P.", phone: "+91 91766 55443", date: "2026-07-06", status: "Attended" }
+    ]
   },
   {
     id: "CMP-104",
@@ -143,7 +176,15 @@ export const initialCampaigns = [
     description: "Rehabilitation and emergency kit assembly for flood prone coastal communities.",
     status: "Completed",
     isPublished: false,
-    gallery: [SVG_ICONS.flood]
+    gallery: [SVG_ICONS.flood],
+    volunteers: [
+      { sNo: 1, name: "Murugan K.", phone: "+91 94432 11099", date: "2026-06-05", status: "Approved" },
+      { sNo: 2, name: "Dinesh Kumar", phone: "+91 96555 43210", date: "2026-06-12", status: "Approved" }
+    ],
+    participants: [
+      { sNo: 1, name: "Kathirvel N.", phone: "+91 98400 99001", date: "2026-06-02", status: "Attended" },
+      { sNo: 2, name: "Anjalai T.", phone: "+91 97100 88112", date: "2026-06-04", status: "Attended" }
+    ]
   },
   {
     id: "CMP-105",
@@ -163,7 +204,17 @@ export const initialCampaigns = [
     description: "Free eye checkups, cataract surgeries, hearing aids, and nutrition support for 500+ senior citizens.",
     status: "Active",
     isPublished: true,
-    gallery: [SVG_ICONS.elder]
+    gallery: [SVG_ICONS.elder],
+    volunteers: [
+      { sNo: 1, name: "Sister Mary V.", phone: "+91 91234 56789", date: "2026-07-15", status: "Approved" },
+      { sNo: 2, name: "Lakshmi Priya", phone: "+91 94440 12345", date: "2026-07-18", status: "Approved" },
+      { sNo: 3, name: "Ramesh Kannan", phone: "+91 98402 11223", date: "2026-07-21", status: "Pending" }
+    ],
+    participants: [
+      { sNo: 1, name: "Velusamy K.", phone: "+91 98411 77665", date: "2026-08-15", status: "Attended" },
+      { sNo: 2, name: "Sundari M.", phone: "+91 94422 33445", date: "2026-08-16", status: "Registered" },
+      { sNo: 3, name: "Perumal R.", phone: "+91 91755 44332", date: "2026-08-17", status: "Attended" }
+    ]
   }
 ];
 
@@ -634,51 +685,73 @@ export const initialAdmins = [
     status: "Active",
     avatar: SVG_ICONS.avatar1,
     assignedDate: "2024-01-10",
-    lastLogin: "2026-07-23 16:45"
+    lastLogin: "2026-07-23 1:45"
   },
   {
     id: "ADM-002",
     name: "Kavitha Raj",
-    email: "kavitha.finance@anbusuzhulagu.org",
+    email: "kavitha.admin@anbusuzhulagu.org",
     mobileNumber: "+91 98400 00002",
-    role: "Finance Manager",
+    role: "Admin",
     status: "Active",
     avatar: SVG_ICONS.avatar2,
     assignedDate: "2024-03-15",
-    lastLogin: "2026-07-23 14:20"
+    lastLogin: "2026-07-23 11:20"
   },
   {
     id: "ADM-003",
     name: "Senthil Kumar",
-    email: "senthil.campaigns@anbusuzhulagu.org",
+    email: "senthil.admin@anbusuzhulagu.org",
     mobileNumber: "+91 98400 00003",
-    role: "Campaign Lead",
+    role: "Admin",
     status: "Active",
     avatar: SVG_ICONS.avatar3,
     assignedDate: "2024-05-20",
-    lastLogin: "2026-07-22 18:10"
+    lastLogin: "2026-07-22 8:10"
   },
   {
     id: "ADM-004",
     name: "Priya Raman",
-    email: "priya.field@anbusuzhulagu.org",
+    email: "priya.manager@anbusuzhulagu.org",
     mobileNumber: "+91 98400 00004",
-    role: "Request Officer",
+    role: "Manager",
     status: "Active",
     avatar: SVG_ICONS.avatar4,
     assignedDate: "2025-01-05",
-    lastLogin: "2026-07-23 11:05"
+    lastLogin: "2026-07-23 1:05"
   },
   {
     id: "ADM-005",
     name: "Vijay Anand",
-    email: "vijay.content@anbusuzhulagu.org",
+    email: "vijay.staff@anbusuzhulagu.org",
     mobileNumber: "+91 98400 00005",
-    role: "Content Editor",
+    role: "Employee ",
     status: "Active",
     avatar: SVG_ICONS.avatar1,
-    assignedDate: "2025-04-12",
-    lastLogin: "2026-07-21 09:30"
+    assignedDate: "12-04-2025",
+    lastLogin: "2026-07-21 9:30"
+  },
+  {
+    id: "ADM-006",
+    name: "Subashini M.",
+    email: "subashini.staff@anbusuzhulagu.org",
+    mobileNumber: "+91 98400 00006",
+    role: "Employee ",
+    status: "Active",
+    avatar: SVG_ICONS.avatar3,
+    assignedDate: "18-06-2025",
+    lastLogin: "2026-07-25 10:15"
+  },
+  {
+    id: "ADM-007",
+    name: "Dinesh Raj",
+    email: "dinesh.staff@anbusuzhulagu.org",
+    mobileNumber: "+91 98400 00007",
+    role: "Employee ",
+    status: "Active",
+    avatar: SVG_ICONS.avatar2,
+    assignedDate: "01-08-2026",
+    lastLogin: "2026-07-26 15:40"
   }
 ];
 
@@ -742,7 +815,7 @@ export const initialRoles = [
   },
   {
     id: "ROLE-004",
-    name: "Employee 1",
+    name: "Employee ",
     status: "Active",
     description: "Standard staff member role with operational view and verification access.",
     userCount: 3,
