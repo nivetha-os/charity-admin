@@ -11,13 +11,14 @@ import {
   X,
   UserX,
   UserCheck,
-  Ban,
+  Lock,
+  Unlock,
   CheckCircle2
 } from 'lucide-react';
 
 export const RolesPermissionsPage = () => {
   const navigate = useNavigate();
-  const { roles, admins, deleteRole, toggleUserStatus, editUser } = useApp();
+  const { roles, admins, deleteRole, toggleUserStatus, toggleAdminStatus, editUser, editAdmin } = useApp();
   const [searchTerm, setSearchTerm] = useState('');
 
   // Selected Role Modal for viewing assigned users
@@ -38,10 +39,12 @@ export const RolesPermissionsPage = () => {
   };
 
   const handleToggleAdminStatus = (admin) => {
-    if (toggleUserStatus) {
+    if (toggleAdminStatus) {
+      toggleAdminStatus(admin.id);
+    } else if (toggleUserStatus) {
       toggleUserStatus(admin.id);
-    } else if (editUser) {
-      editUser({
+    } else if (editAdmin) {
+      editAdmin({
         ...admin,
         status: admin.status === 'Active' ? 'Disabled' : 'Active'
       });
@@ -86,14 +89,13 @@ export const RolesPermissionsPage = () => {
                 <th className="py-3.5 px-6 rounded-l-xl w-20">S.NO</th>
                 <th className="py-3.5 px-6">ROLE NAME</th>
                 <th className="py-3.5 px-6 text-center">NO OF USERS</th>
-                <th className="py-3.5 px-6 text-center">STATUS</th>
                 <th className="py-3.5 px-6 text-right rounded-r-xl w-36">ACTION</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm font-medium">
               {filteredRoles.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-slate-500 font-semibold">
+                  <td colSpan={4} className="py-8 text-center text-slate-500 font-semibold">
                     No roles found matching search filter.
                   </td>
                 </tr>
@@ -120,20 +122,8 @@ export const RolesPermissionsPage = () => {
                           title="Click to view assigned users & manage disable/enable status"
                         >
                           <Users className="w-3.5 h-3.5" />
-                          <span>{userCount} Users</span>
+                          <span>{userCount}</span>
                         </button>
-                      </td>
-
-                      <td className="py-4 px-6 text-center">
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-bold inline-block ${
-                            role.status === 'Inactive'
-                              ? 'bg-rose-100 text-rose-700 border border-rose-200'
-                              : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                          }`}
-                        >
-                          {role.status || 'Active'}
-                        </span>
                       </td>
 
                       <td className="py-4 px-6 text-right">
@@ -185,9 +175,7 @@ export const RolesPermissionsPage = () => {
                   <h3 className="text-lg font-black text-slate-900 tracking-tight">
                     Users List — {selectedRoleForUsers.name}
                   </h3>
-                  <p className="text-xs text-slate-500 font-semibold">
-                    Manage and disable / enable users assigned to this role
-                  </p>
+                 
                 </div>
               </div>
 
@@ -224,14 +212,14 @@ export const RolesPermissionsPage = () => {
                           {admin.name || admin.fullName}
                         </td>
                         <td className="py-3 px-4 text-slate-600">
-                          <p>{admin.email}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">{admin.mobile || admin.phone || 'N/A'}</p>
+                          <p className="font-semibold text-slate-800">{admin.email}</p>
+                          <p className="text-[11px] text-slate-500 font-mono font-bold mt-0.5">{admin.mobileNumber || admin.mobile || admin.phone || 'N/A'}</p>
                         </td>
                         <td className="py-3 px-4 text-center">
                           <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
                             admin.status === 'Disabled' || admin.status === 'Inactive'
-                              ? 'bg-rose-100 text-rose-700'
-                              : 'bg-emerald-100 text-emerald-700'
+                              ? 'bg-rose-100 text-rose-700 border border-rose-200'
+                              : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                           }`}>
                             {admin.status || 'Active'}
                           </span>
@@ -240,20 +228,17 @@ export const RolesPermissionsPage = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleAdminStatus(admin)}
-                            className={`px-3 py-1 rounded-xl text-xs font-extrabold shadow-xs transition-all inline-flex items-center gap-1 ${
+                            className={`p-2 rounded-xl text-xs font-extrabold shadow-xs transition-all inline-flex items-center justify-center border ${
                               admin.status === 'Disabled' || admin.status === 'Inactive'
-                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200'
+                                ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
+                                : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border-rose-200'
                             }`}
+                            title={admin.status === 'Disabled' || admin.status === 'Inactive' ? 'Click to Enable User' : 'Click to Lock & Disable User'}
                           >
                             {admin.status === 'Disabled' || admin.status === 'Inactive' ? (
-                              <>
-                                <CheckCircle2 className="w-3.5 h-3.5" /> Enable User
-                              </>
+                              <Unlock className="w-4 h-4 text-white" />
                             ) : (
-                              <>
-                                <Ban className="w-3.5 h-3.5" /> Disable User
-                              </>
+                              <Lock className="w-4 h-4 text-rose-600" />
                             )}
                           </button>
                         </td>

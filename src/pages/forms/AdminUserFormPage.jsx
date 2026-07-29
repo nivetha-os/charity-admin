@@ -133,21 +133,6 @@ export const AdminUserFormPage = () => {
               />
               {errors.mobileNumber && <p className="text-xs font-semibold text-[#E63946] mt-1">{errors.mobileNumber}</p>}
             </div>
-
-            <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
-                Assigned Role *
-              </label>
-              <select
-                value={formData.role}
-                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:border-[#E63946] outline-none text-slate-800"
-              >
-                {roles.map(r => (
-                  <option key={r.id} value={r.name}>{r.name}</option>
-                ))}
-              </select>
-            </div>
           </div>
 
           <div>

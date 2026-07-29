@@ -56,8 +56,6 @@ export const ProjectDetailPage = () => {
   const tabs = [
     { id: 'donors', label: `Donors List & Value (${totalDonorsCount})`, icon: Users },
     { id: 'overview', label: 'Project Details', icon: FileText },
-    { id: 'beneficiary', label: 'Beneficiary Info', icon: User },
-    { id: 'funding', label: 'Funding Progress', icon: TrendingUp },
     { id: 'documents', label: 'Attached Documents', icon: FileCheck }
   ];
 
@@ -158,7 +156,7 @@ export const ProjectDetailPage = () => {
                   <p className="text-2xl font-black text-slate-900 mt-1">{totalDonorsCount} Donors</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-                  <span className="text-xs font-bold text-emerald-700 uppercase">Achieved / Raised Value</span>
+                  <span className="text-xs font-bold text-emerald-700 uppercase"> Raised Value</span>
                   <p className="text-2xl font-black text-emerald-700 mt-1">₹{(project.raisedAmount || totalDonatedValue).toLocaleString('en-IN')}</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200">
@@ -265,44 +263,7 @@ export const ProjectDetailPage = () => {
             </div>
           )}
 
-          {/* TAB 3: BENEFICIARY */}
-          {activeTab === 'beneficiary' && (
-            <div className="space-y-4">
-              <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
-                Beneficiary Verification Details
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-xs text-slate-400 font-bold">Full Name</span>
-                  <p className="font-bold text-slate-900 mt-0.5">{project.beneficiaryName}</p>
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <span className="text-xs text-slate-400 font-bold">Contact Number</span>
-                  <p className="font-bold text-slate-900 mt-0.5">{project.beneficiaryInfo?.contact || '+91 98400 12345'}</p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 4: FUNDING */}
-          {activeTab === 'funding' && (
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between font-bold text-sm">
-                  <span className="text-slate-700">Financial Progress</span>
-                  <span className="text-[#E63946]">{project.progressPercentage || 0}% Complete</span>
-                </div>
-                <div className="w-full bg-slate-100 h-4 rounded-full overflow-hidden p-0.5 border border-slate-200">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#E63946] to-[#FDB515] rounded-full transition-all duration-500"
-                    style={{ width: `${project.progressPercentage || 0}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 5: DOCUMENTS */}
+          {/* TAB 3: DOCUMENTS */}
           {activeTab === 'documents' && (
             <div className="space-y-4">
               <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">

@@ -25,7 +25,9 @@ export const CampaignFormPage = () => {
     endDateTime: '2026-08-15T18:00',
     status: 'Active',
     banner: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&auto=format&fit=crop&q=80',
-    gallery: []
+    gallery: [],
+    volunteers: [],
+    participants: []
   });
 
   const [errors, setErrors] = useState({});
@@ -45,7 +47,9 @@ export const CampaignFormPage = () => {
         endDateTime: existingCamp.endDateTime || (existingCamp.endDate ? `${existingCamp.endDate}T18:00` : '2026-08-15T18:00'),
         status: existingCamp.status || 'Active',
         banner: existingCamp.banner || '',
-        gallery: existingCamp.gallery || []
+        gallery: existingCamp.gallery || [],
+        volunteers: existingCamp.volunteers || [],
+        participants: existingCamp.participants || []
       });
     }
   }, [id, existingCamp, isEditMode]);

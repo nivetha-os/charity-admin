@@ -27,6 +27,7 @@ import { AdminUserFormPage } from '../pages/forms/AdminUserFormPage';
 import { RoleFormPage } from '../pages/forms/RoleFormPage';
 
 // Standalone Detail Pages
+import { CampaignDetailPage } from '../pages/details/CampaignDetailPage';
 import { ProjectDetailPage } from '../pages/details/ProjectDetailPage';
 import { RequestDetailPage } from '../pages/details/RequestDetailPage';
 import { UserProfilePage } from '../pages/details/UserProfilePage';
@@ -53,10 +54,11 @@ export const AppRoutes = () => {
             <Route path="/categories/new" element={<CategoryFormPage />} />
             <Route path="/categories/edit/:id" element={<CategoryFormPage />} />
 
-            {/* Campaign Module & Form Routes */}
+            {/* Campaign Module, Form & Detail Routes */}
             <Route path="/campaigns" element={<CampaignPage />} />
             <Route path="/campaigns/new" element={<CampaignFormPage />} />
             <Route path="/campaigns/edit/:id" element={<CampaignFormPage />} />
+            <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
 
             {/* Project Module, Form & Detail Routes */}
             <Route path="/projects" element={<ProjectPage />} />

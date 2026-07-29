@@ -245,7 +245,7 @@ export const RequestDetailPage = () => {
         {/* Detailed Description */}
         <div className="space-y-2">
           <h3 className="text-xs font-extrabold text-slate-700 uppercase tracking-wider">
-            Applicant Reason & Assistance Details
+            Applicant Reason 
           </h3>
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-700 leading-relaxed text-sm font-medium">
             {req.description}
@@ -257,7 +257,7 @@ export const RequestDetailPage = () => {
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-extrabold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
               <ImageIcon className="w-4 h-4 text-[#E63946]" />
-              <span>Photo Upload (Proof / Verification Images)</span>
+              <span>Photo Upload</span>
             </h3>
             <button
               type="button"
