@@ -271,7 +271,7 @@ export const CampaignDetailPage = () => {
             {/* End Date & Time Card */}
             <div className="brand-card p-5 flex items-start gap-3">
               <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl border border-rose-100 shrink-0">
-                <Calendar className="w-5 h-5" />
+                <Clock className="w-5 h-5" />
               </div>
               <div className="space-y-0.5">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">End Date & Time</span>

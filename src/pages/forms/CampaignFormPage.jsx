@@ -124,7 +124,7 @@ export const CampaignFormPage = () => {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Megaphone className="w-6 h-6 text-[#E63946]" />
+             
               <span>{isEditMode ? 'Edit Campaign' : 'Add Campaign'}</span>
             </h2>
           </div>

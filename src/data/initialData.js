@@ -21,7 +21,7 @@ export const initialCategories = [
     id: "ASU - 0001",
     name: "Health Care",
     description: "Financial & medical aid for critical surgeries, treatments, and hospital equipment.",
-    image: SVG_ICONS.health,
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
     displayCategory: 1,
     status: "Active",
     itemCount: 14
@@ -30,7 +30,7 @@ export const initialCategories = [
     id: "ASU - 0002",
     name: "Education",
     description: "School fee sponsorships, books, uniforms, and higher education assistance for underprivileged students.",
-    image: SVG_ICONS.education,
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
     displayCategory: 2,
     status: "Active",
     itemCount: 22
@@ -39,7 +39,7 @@ export const initialCategories = [
     id: "ASU - 0003",
     name: "Flood Relief",
     description: "Emergency shelter, dry rations, and rehabilitation support during natural disasters.",
-    image: SVG_ICONS.flood,
+    image: "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80",
     displayCategory: 3,
     status: "Active",
     itemCount: 8
@@ -48,7 +48,7 @@ export const initialCategories = [
     id: "ASU - 0004",
     name: "Food Distribution",
     description: "Daily meal drives, community kitchens, and nutrition kits for daily wage workers and homeless.",
-    image: SVG_ICONS.food,
+    image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
     displayCategory: 4,
     status: "Active",
     itemCount: 31
@@ -57,7 +57,7 @@ export const initialCategories = [
     id: "ASU - 0005",
     name: "Elder Care",
     description: "Medicines, monthly pension support, and shelter provisions for senior citizens without support.",
-    image: SVG_ICONS.elder,
+    image: "https://images.unsplash.com/photo-1581579438747-1dc8d1e05842?auto=format&fit=crop&w=800&q=80",
     displayCategory: 5,
     status: "Active",
     itemCount: 11
@@ -67,7 +67,7 @@ export const initialCategories = [
 export const initialCampaigns = [
   {
     id: "CMP-101",
-    banner: SVG_ICONS.food,
+    banner: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
     name: "Warm Meals for Every Soul 2026",
     category: "Food Distribution",
     eventName: "Mega Annadhanam Drive",
@@ -76,14 +76,17 @@ export const initialCampaigns = [
     contactNumber: "+91 98401 23456",
     location: "Koyambedu, Chennai",
     mapLink: "https://maps.google.com/?q=Koyambedu+Chennai",
-    startDate: "2026-08-01",
-    endDate: "2026-08-15",
-    startDateTime: "2026-08-01T 9:00",
-    endDateTime: "2026-08-15T 8:00",
+    startDate: "01-08-2026",
+    endDate: "15-08-2026",
+    startDateTime: "09:00",
+    endDateTime: "08:00",
     description: "A 15-day continuous food distribution drive serving over 10,000 hot nutritious meals to daily wage workers, homeless, and street children across Chennai metro stations.\n\nOur team of volunteers works round-the-clock preparing freshly cooked meals, packaging them hygienically, and dispatching mobile distribution vans to underserved areas.\n\nEach meal kit contains Sambar Rice, Curd Rice, Poriyal, Water Bottle, and Chikki snacks. Together, we ensure no one sleeps hungry in our city.",
     status: "Active",
     isPublished: true,
-    gallery: [SVG_ICONS.food, SVG_ICONS.health],
+    gallery: [
+      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+    ],
     volunteers: [
       { sNo: 1, name: "Arun Kumar", phone: "+91 98401 12345", date: "2026-07-25", status: "Approved" },
       { sNo: 2, name: "Priya Dharshini", phone: "+91 97100 88776", date: "2026-07-26", status: "Approved" },
@@ -100,7 +103,7 @@ export const initialCampaigns = [
   },
   {
     id: "CMP-102",
-    banner: SVG_ICONS.education,
+    banner: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
     name: "Kalvi Deepam School Kit Drive",
     category: "Education",
     eventName: "Back to School Kit Distribution",
@@ -116,7 +119,9 @@ export const initialCampaigns = [
     description: "Providing 2,000 rural government school children with school bags, notebooks, stationery, shoes, and water bottles for the academic year.\n\nEmpowering underprivileged children to continue their primary education without financial barrier.",
     status: "Upcoming",
     isPublished: true,
-    gallery: [SVG_ICONS.education],
+    gallery: [
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+    ],
     volunteers: [
       { sNo: 1, name: "Suresh Babu", phone: "+91 94432 11099", date: "2026-07-20", status: "Approved" },
       { sNo: 2, name: "Anita Ramesh", phone: "+91 98456 78901", date: "2026-07-22", status: "Pending" },
@@ -130,7 +135,7 @@ export const initialCampaigns = [
   },
   {
     id: "CMP-103",
-    banner: SVG_ICONS.health,
+    banner: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
     name: "Free Cardiac Health Camp",
     category: "Health Care",
     eventName: "Heart Health Awareness & Screening",
@@ -146,7 +151,9 @@ export const initialCampaigns = [
     description: "Specialist cardiologists conducted free ECG, Echo, blood pressure and sugar tests for over 1,200 rural elders with free medication distribution.",
     status: "Completed",
     isPublished: true,
-    gallery: [SVG_ICONS.health],
+    gallery: [
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"
+    ],
     volunteers: [
       { sNo: 1, name: "Dr. Anand Raj", phone: "+91 98410 99887", date: "2026-07-02", status: "Approved" },
       { sNo: 2, name: "Kavitha S.", phone: "+91 94440 12345", date: "2026-07-05", status: "Approved" },
@@ -160,7 +167,7 @@ export const initialCampaigns = [
   },
   {
     id: "CMP-104",
-    banner: SVG_ICONS.flood,
+    banner: "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1200&q=80",
     name: "Cuddalore Flood Recovery Taskforce",
     category: "Flood Relief",
     eventName: "Monsoon Preparedness & Relief",
@@ -176,7 +183,9 @@ export const initialCampaigns = [
     description: "Rehabilitation and emergency kit assembly for flood prone coastal communities.",
     status: "Completed",
     isPublished: false,
-    gallery: [SVG_ICONS.flood],
+    gallery: [
+      "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=800&q=80"
+    ],
     volunteers: [
       { sNo: 1, name: "Murugan K.", phone: "+91 94432 11099", date: "2026-06-05", status: "Approved" },
       { sNo: 2, name: "Dinesh Kumar", phone: "+91 96555 43210", date: "2026-06-12", status: "Approved" }
@@ -188,7 +197,7 @@ export const initialCampaigns = [
   },
   {
     id: "CMP-105",
-    banner: SVG_ICONS.elder,
+    banner: "https://images.unsplash.com/photo-1581579438747-1dc8d1e05842?auto=format&fit=crop&w=1200&q=80",
     name: "Golden Years Wellness & Medical Drive",
     category: "Elder Care",
     eventName: "Senior Citizens Health & Vision Camp",
@@ -204,7 +213,9 @@ export const initialCampaigns = [
     description: "Free eye checkups, cataract surgeries, hearing aids, and nutrition support for 500+ senior citizens.",
     status: "Active",
     isPublished: true,
-    gallery: [SVG_ICONS.elder],
+    gallery: [
+      "https://images.unsplash.com/photo-1581579438747-1dc8d1e05842?auto=format&fit=crop&w=800&q=80"
+    ],
     volunteers: [
       { sNo: 1, name: "Sister Mary V.", phone: "+91 91234 56789", date: "2026-07-15", status: "Approved" },
       { sNo: 2, name: "Lakshmi Priya", phone: "+91 94440 12345", date: "2026-07-18", status: "Approved" },
@@ -221,7 +232,7 @@ export const initialCampaigns = [
 export const initialProjects = [
   {
     id: "PRJ-501",
-    coverImage: SVG_ICONS.health,
+    coverImage: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
     name: "Urgent Open Heart Surgery for Master Kavin",
     beneficiaryName: "Kavin (Age 6)",
     category: "Health Care",
@@ -251,11 +262,11 @@ export const initialProjects = [
       { name: "Income_Certificate_Tehsildar.pdf", size: "1.1 MB", date: "2026-07-01", status: "Verified" },
       { name: "Aadhaar_Verification_Card.pdf", size: "850 KB", date: "2026-07-01", status: "Verified" }
     ],
-    gallery: [SVG_ICONS.health]
+    gallery: ["https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80"]
   },
   {
     id: "PRJ-502",
-    coverImage: SVG_ICONS.education,
+    coverImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80",
     name: "Engineering Degree Fee Support for Priyanka",
     beneficiaryName: "Priyanka S. (1st Yr B.E)",
     category: "Education",
@@ -283,11 +294,11 @@ export const initialProjects = [
       { name: "HSC_12th_MarkSheet_Statement.pdf", size: "1.8 MB", date: "2026-06-15", status: "Verified" },
       { name: "College_Admission_Allotment.pdf", size: "920 KB", date: "2026-06-15", status: "Verified" }
     ],
-    gallery: [SVG_ICONS.education]
+    gallery: ["https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"]
   },
   {
     id: "PRJ-503",
-    coverImage: SVG_ICONS.food,
+    coverImage: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
     name: "Community Rice Bank & Grocery Kits for 200 Families",
     beneficiaryName: "200 Tribal Families in Jawadhu Hills",
     category: "Food Distribution",
@@ -318,11 +329,11 @@ export const initialProjects = [
     attachedDocuments: [
       { name: "Village_Panchayat_Resolution_Letter.pdf", size: "1.4 MB", date: "2026-07-10", status: "Verified" }
     ],
-    gallery: [SVG_ICONS.food]
+    gallery: ["https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"]
   },
   {
     id: "PRJ-504",
-    coverImage: SVG_ICONS.elder,
+    coverImage: "https://images.unsplash.com/photo-1581579438747-1dc8d1e05842?auto=format&fit=crop&w=1200&q=80",
     name: "Monthly Dialysis & Medicine Kit for Elders",
     beneficiaryName: "15 Destitute Senior Citizens",
     category: "Elder Care",
@@ -351,11 +362,11 @@ export const initialProjects = [
     attachedDocuments: [
       { name: "Senior_Care_Home_Reg_Certificate.pdf", size: "2.1 MB", date: "2026-07-05", status: "Verified" }
     ],
-    gallery: [SVG_ICONS.elder]
+    gallery: ["https://images.unsplash.com/photo-1581579438747-1dc8d1e05842?auto=format&fit=crop&w=800&q=80"]
   },
   {
     id: "PRJ-505",
-    coverImage: SVG_ICONS.health,
+    coverImage: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=1200&q=80",
     name: "Clean Drinking Water & RO Unit Installation",
     beneficiaryName: "Primary School Students & Villagers",
     category: "Health Care",

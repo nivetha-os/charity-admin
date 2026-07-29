@@ -92,12 +92,10 @@ export const RequestFormPage = () => {
           </Link>
           <div>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-              <Inbox className="w-6 h-6 text-[#E63946]" />
+            
               <span>{isEditMode ? 'Edit Assistance Request' : 'Submit Manual Assistance Request'}</span>
             </h2>
-            <p className="text-xs font-semibold text-slate-500">
-              {isEditMode ? 'Modify assistance request details and requirements.' : 'Submit an assistance application on behalf of an offline beneficiary.'}
-            </p>
+           
           </div>
         </div>
       </div>

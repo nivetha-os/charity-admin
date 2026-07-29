@@ -203,7 +203,8 @@ export const TransactionPage = () => {
           <table className="w-full min-w-[950px] text-left border-collapse">
             <thead>
               <tr className="bg-[#E63946] text-white text-xs font-bold uppercase tracking-wider">
-                <th className="py-3.5 px-4 rounded-l-xl text-left whitespace-nowrap">TRANSACTION ID</th>
+                <th className="py-3.5 px-4 rounded-l-xl text-center w-16 whitespace-nowrap">S.NO</th>
+                <th className="py-3.5 px-4 text-left whitespace-nowrap">TRANSACTION ID</th>
                 <th className="py-3.5 px-4 text-left whitespace-nowrap">DONOR NAME</th>
                 <th className="py-3.5 px-4 text-left whitespace-nowrap">PROJECT NAME</th>
                 <th className="py-3.5 px-4 text-right whitespace-nowrap">AMOUNT (₹)</th>
@@ -217,14 +218,17 @@ export const TransactionPage = () => {
             <tbody className="divide-y divide-slate-100 text-sm font-medium">
               {paginatedTransactions.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-slate-500">
+                  <td colSpan={9} className="py-8 text-center text-slate-500">
                     No transaction records found matching the filter criteria.
                   </td>
                 </tr>
               ) : (
-                paginatedTransactions.map((txn) => (
-                  <tr key={txn.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3.5 px-4 text-left align-middle font-mono font-bold text-slate-900 whitespace-nowrap">{txn.id}</td>
+                paginatedTransactions.map((txn, index) => {
+                  const slNo = (currentPage - 1) * itemsPerPage + index + 1;
+                  return (
+                    <tr key={txn.id} className="hover:bg-slate-50/70 transition-colors">
+                      <td className="py-3.5 px-4 text-center align-middle font-mono font-bold text-slate-500 whitespace-nowrap">{slNo}</td>
+                      <td className="py-3.5 px-4 text-left align-middle font-mono font-bold text-slate-900 whitespace-nowrap">{txn.id}</td>
                     <td className="py-3.5 px-4 text-left align-middle font-bold text-slate-900 whitespace-nowrap">{txn.userName}</td>
                     <td className="py-3.5 px-4 text-left align-middle whitespace-nowrap">
                       <div className="font-semibold text-slate-800">{txn.projectName}</div>
@@ -282,8 +286,9 @@ export const TransactionPage = () => {
                       </div>
                     </td>
                   </tr>
-                ))
-              )}
+                );
+              })
+            )}
             </tbody>
           </table>
         </div>
