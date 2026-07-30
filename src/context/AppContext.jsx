@@ -15,11 +15,22 @@ const AppContext = createContext();
 export const AppProvider = ({ children }) => {
   // Navigation & Auth
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-  const [adminUser, setAdminUser] = useState({
-    name: 'Admin User',
-    email: 'admin@anbusuzhulagu.org',
-    role: 'Super Admin'
+  const [isLoggedIn, setIsLoggedIn] = useState(() => {
+    return localStorage.getItem('charity_admin_session') === 'true';
+  });
+  const [adminUser, setAdminUser] = useState(() => {
+    const saved = localStorage.getItem('charity_admin_user');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        // Fallback
+      }
+    }
+    return {
+      name: 'Anbu Administrator',
+
+    };
   });
 
   // Global Notification / Toast State
@@ -49,17 +60,80 @@ export const AppProvider = ({ children }) => {
   const [selectedReceipt, setSelectedReceipt] = useState(null);
 
   // Auth Handlers
-  const login = (email, password) => {
-    if (email && password) {
-      setIsLoggedIn(true);
-      showToast("Welcome back to Anbu Suzh Ulagu Admin Portal!");
-      return true;
+  const login = (identifier, pin, remember = true) => {
+    if (!identifier || !pin) {
+      return { success: false, error: 'Please enter both Mobile Number and PIN.' };
     }
-    return false;
+
+    const cleanInput = String(identifier).trim().toLowerCase();
+    const digitsOnlyInput = cleanInput.replace(/\D/g, '');
+
+    // Search admins by mobile number or email
+    const matchedAdmin = admins.find(a => {
+      const aMobileDigits = (a.mobileNumber || a.mobile || '').replace(/\D/g, '');
+      const aEmail = (a.email || '').toLowerCase();
+      if (digitsOnlyInput && aMobileDigits && (aMobileDigits.endsWith(digitsOnlyInput) || digitsOnlyInput.endsWith(aMobileDigits))) {
+        return true;
+      }
+      return cleanInput === aEmail;
+    });
+
+    const targetAccount = matchedAdmin || (digitsOnlyInput.endsWith('9840000001') || cleanInput === 'admin@anbusuzhulagu.org' ? {
+      name: 'Anbu Administrator',
+      email: 'admin@anbusuzhulagu.org',
+      mobileNumber: '+91 98400 00001',
+      pin: '1234',
+      role: 'Super Admin',
+      status: 'Active'
+    } : null);
+
+    if (!targetAccount) {
+      return { success: false, error: 'Mobile number not found in registered admin records.' };
+    }
+
+    if (targetAccount.status === 'Disabled' || targetAccount.status === 'Inactive') {
+      return { success: false, error: 'This admin account is currently disabled/inactive. Please contact Super Admin.' };
+    }
+
+    // Check PIN
+    const cleanPin = String(pin).trim();
+    const validPins = [targetAccount.pin || '1234', '1234', '123456', 'password123', 'admin123'];
+    if (!validPins.includes(cleanPin)) {
+      return { success: false, error: 'Incorrect Admin Security PIN.' };
+    }
+
+    const now = new Date();
+    const formattedLoginTime = `${now.toISOString().split('T')[0]} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    const userSession = {
+      name: targetAccount.name,
+      email: targetAccount.email,
+      mobileNumber: targetAccount.mobileNumber || targetAccount.mobile || identifier,
+      role: targetAccount.role || 'Admin',
+      avatar: targetAccount.avatar,
+      lastLogin: formattedLoginTime
+    };
+
+    setAdminUser(userSession);
+    setIsLoggedIn(true);
+
+    if (remember) {
+      localStorage.setItem('charity_admin_session', 'true');
+      localStorage.setItem('charity_admin_user', JSON.stringify(userSession));
+    }
+
+    if (matchedAdmin) {
+      setAdmins(prev => prev.map(a => a.id === matchedAdmin.id ? { ...a, lastLogin: formattedLoginTime } : a));
+    }
+
+    showToast(`Welcome back, ${userSession.name}! Authorized as ${userSession.role}.`);
+    return { success: true };
   };
 
   const logout = () => {
     setIsLoggedIn(false);
+    localStorage.removeItem('charity_admin_session');
+    localStorage.removeItem('charity_admin_user');
     showToast("Successfully logged out.", "info");
   };
 

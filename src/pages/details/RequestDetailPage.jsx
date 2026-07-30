@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { DocumentViewerModal } from '../../components/common/DocumentViewerModal';
+import { formatDateDMY } from '../../utils/dateFormatter';
 import {
   ArrowLeft,
   User,
@@ -133,7 +134,7 @@ export const RequestDetailPage = () => {
           </span>
           {req.endDate && req.status === 'Completed' && (
             <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
-              <CalendarCheck className="w-3.5 h-3.5" /> End Date: {req.endDate}
+              <CalendarCheck className="w-3.5 h-3.5" /> End Date: {formatDateDMY(req.endDate)}
             </span>
           )}
         </div>
@@ -206,7 +207,7 @@ export const RequestDetailPage = () => {
           {req.endDate && (
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-400 block">Completion End Date</span>
-              <strong className="text-sm font-extrabold text-emerald-700 mt-1 block">{req.endDate}</strong>
+              <strong className="text-sm font-extrabold text-emerald-700 mt-1 block">{formatDateDMY(req.endDate)}</strong>
             </div>
           )}
         </div>
@@ -238,7 +239,7 @@ export const RequestDetailPage = () => {
             <div className="flex items-center gap-2 text-slate-400 text-xs font-bold mb-1">
               <Calendar className="w-4 h-4 text-[#FDB515]" /> Application Submitted Date
             </div>
-            <p className="font-bold text-slate-900">{req.submittedDate}</p>
+            <p className="font-bold text-slate-900">{formatDateDMY(req.submittedDate)}</p>
           </div>
         </div>
 

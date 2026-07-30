@@ -1,9 +1,14 @@
 /**
- * Utility function to convert 24-hour time string ("18:00" or "14:30" or "09:15:00") to 12-hour AM/PM string ("06:00 PM", "02:30 PM", "09:15 AM")
+ * Utility function to convert 24-hour time string ("18:00" or "14:30" or "09:15:00" or "1:45")
+ * to 12-hour AM/PM string ("06:00 PM", "02:30 PM", "09:15 AM", "01:45 AM")
  */
 export const formatTime12h = (timeStr) => {
-  if (!timeStr) return '';
-  const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!timeStr || timeStr === 'N/A') return 'N/A';
+  const str = String(timeStr).trim();
+  if (str.toUpperCase().includes('AM') || str.toUpperCase().includes('PM')) {
+    return str;
+  }
+  const match = str.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
   if (!match) return timeStr;
   
   let hours = parseInt(match[1], 10);
@@ -16,16 +21,17 @@ export const formatTime12h = (timeStr) => {
 };
 
 /**
- * Utility function to format dates as DD-MM-YYYY (D-M-Y) with 12-hour AM/PM time
+ * Utility function to format dates as DD-MM-YYYY (d-m-y) with 12-hour AM/PM time
  * Example: "2026-07-22 14:32" -> "22-07-2026 02:32 PM"
  * Example: "2026-07-11 10:15" -> "11-07-2026 10:15 AM"
  * Example: "2026-07-22" -> "22-07-2026"
+ * Example: "22-07-2026" -> "22-07-2026"
  */
 export const formatDateDMY = (dateStr) => {
   if (!dateStr || dateStr === 'N/A') return 'N/A';
   
   try {
-    const raw = dateStr.trim().replace('T ', ' ').replace('T', ' ');
+    const raw = String(dateStr).trim().replace('T ', ' ').replace('T', ' ');
     if (raw.includes(' ')) {
       const parts = raw.split(' ');
       const datePart = parts[0];
@@ -59,7 +65,7 @@ export const formatDateDMY = (dateStr) => {
 export const formatDateTime12h = (dtStr) => {
   if (!dtStr || dtStr === 'N/A') return 'N/A';
   try {
-    const raw = dtStr.trim().replace('T ', ' ').replace('T', ' ');
+    const raw = String(dtStr).trim().replace('T ', ' ').replace('T', ' ');
     if (!raw.includes(' ')) return formatDateDMY(raw);
 
     const parts = raw.split(' ');
@@ -78,4 +84,5 @@ export const formatDateTime12h = (dtStr) => {
     return dtStr;
   }
 };
+
 

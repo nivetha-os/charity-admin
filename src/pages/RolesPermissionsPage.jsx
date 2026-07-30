@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { formatDateDMY, formatDateTime12h } from '../utils/dateFormatter';
 import {
   Plus,
   Search,
@@ -195,9 +196,10 @@ export const RolesPermissionsPage = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
-                    <th className="py-3 px-4 text-center w-16 rounded-l-xl">S.NO</th>
+                    <th className="py-3 px-4 text-center w-14 rounded-l-xl">S.NO</th>
                     <th className="py-3 px-4">USER NAME</th>
                     <th className="py-3 px-4">EMAIL / MOBILE</th>
+                    <th className="py-3 px-4 text-center">LAST LOGIN</th>
                     <th className="py-3 px-4 text-center">STATUS</th>
                     <th className="py-3 px-4 text-right rounded-r-xl">ACTION</th>
                   </tr>
@@ -205,7 +207,7 @@ export const RolesPermissionsPage = () => {
                 <tbody className="divide-y divide-slate-100 text-xs font-semibold">
                   {getRoleUsers(selectedRoleForUsers).length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-slate-400 font-medium">
+                      <td colSpan={6} className="py-8 text-center text-slate-400 font-medium">
                         No admin accounts currently assigned to this role.
                       </td>
                     </tr>
@@ -221,6 +223,9 @@ export const RolesPermissionsPage = () => {
                         <td className="py-3 px-4 text-slate-600">
                           <p className="font-semibold text-slate-800">{admin.email}</p>
                           <p className="text-[11px] text-slate-500 font-mono font-bold mt-0.5">{admin.mobileNumber || admin.mobile || admin.phone || 'N/A'}</p>
+                        </td>
+                        <td className="py-3 px-4 text-center text-[11px] text-slate-600 font-semibold whitespace-nowrap">
+                          {formatDateTime12h(admin.lastLogin) || formatDateDMY(admin.assignedDate)}
                         </td>
                         <td className="py-3 px-4 text-center">
                           <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
