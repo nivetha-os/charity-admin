@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { handleImageError } from '../../utils/imageFallback';
+import { formatDateDMY } from '../../utils/dateFormatter';
 import { ArrowLeft, Printer, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const TransactionReceiptPage = () => {
@@ -105,7 +106,7 @@ export const TransactionReceiptPage = () => {
 
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1">
             <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">Transaction Date</span>
-            <span className="text-base font-bold text-slate-900 block">{transaction.transactionDate || transaction.date}</span>
+            <span className="text-base font-bold text-slate-900 block">{formatDateDMY(transaction.transactionDate || transaction.date)}</span>
           </div>
 
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1">
